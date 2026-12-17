@@ -249,6 +249,52 @@ html:has(dialog[open]){overflow:hidden}
 .ranking>div.lead i i{background:#5945df}
 @media(max-width:680px){#report{gap:14px}.portrait-card .portrait-name{font-weight:700}.hero-art .portrait-name{font-size:3cqw}.hero-art button:not(:nth-of-type(2)) .portrait-name{font-size:2.8cqw}}
 
+/* Landing page and assessment share the same navigation. */
+.profiles-head,.profiles-head button,.sample-label,.quiz-toolbar,#backHome{display:flex;align-items:center}
+.profiles-head{justify-content:space-between;margin:34px 2px 17px}
+.profiles-head button,#backHome{gap:7px;min-height:40px}
+.profiles-head .icon{width:17px}
+#profileGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.example{display:flex;flex-direction:column;text-align:left;padding:10px 10px 19px;border-radius:19px;background:#fff;border:1px solid var(--line);transition:transform .22s,box-shadow .22s}
+.sample-art{background:var(--light);display:flex;justify-content:center;align-items:end;width:100%;height:clamp(144px,15vw,167px);border-radius:12px;overflow:hidden}
+.sample-art img{height:96%;max-width:100%;width:auto;object-fit:contain;object-position:bottom;mix-blend-mode:multiply}
+.sample-label{gap:10px;flex-wrap:wrap;margin:16px 9px 7px;line-height:1.35}
+.sample-label strong{font-size:18px;letter-spacing:-.025em;color:#192241}
+.sample-label b{border-radius:6px;background:var(--light);color:var(--ink);padding:4px 7px;font:800 13px/1 Arial,sans-serif;letter-spacing:.025em}
+.sample-copy{margin:0 9px;color:#565e79;font-size:14px;line-height:1.75;text-wrap:pretty}
+@media (hover:hover){.example:hover{transform:translateY(-4px);box-shadow:0 12px 30px #2724530e;border-color:var(--accent)}}
+.quiz-toolbar{gap:16px;margin:20px 0 16px}
+#backHome{font-size:14px;font-weight:650;color:var(--accent)}
+#quizTitle{font-size:18px;padding-left:16px;border-left:1px solid #d4d6e9;letter-spacing:0;outline:none}
+@media(max-width:960px){
+ #profileGrid{gap:12px}.sample-label{gap:6px;margin:13px 5px 6px}.sample-label strong{font-size:16px}
+ .sample-copy{margin:0 5px;font-size:13px}.sample-label b{font-size:12px;padding:4px 5px}
+}
+@media(max-width:800px){
+ #profileGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sample-art{height:clamp(115px,32vw,186px)}
+ .profiles-head{margin:20px 1px 10px}
+}
+@media(max-width:520px){
+ .profiles-head h2{font-size:20px}
+ .profiles-head button{font-size:13px;gap:4px}
+ .example{border-radius:14px;padding:7px 7px 13px}
+ .sample-art{border-radius:9px}
+ .sample-label{margin:12px 4px 5px;gap:5px}
+ .sample-label strong{font-size:15px}
+ .sample-label b{font-size:11px;padding:4px}
+ .sample-copy{margin:0 4px;font-size:13px;line-height:1.65}
+ .quiz-toolbar{margin:9px 2px;gap:12px}
+ #quizTitle{font-size:16px;padding-left:12px}
+}
+@media(max-width:360px){
+ .sample-label{margin-inline:1px;gap:4px}
+ .sample-label strong{font-size:14px}
+ .sample-label b{font-size:10px}
+ #profileGrid{gap:8px}
+ .sample-copy{margin:0 2px;font-size:12px}
+}
+
 #plan {
   --pl-ink: #192241;
   --pl-accent: #5047d8;
@@ -488,6 +534,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 <button class="nav-link" id="browse"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>人格图鉴</button>
 <button class="nav-link" id="qrShareBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 12v8h16v-8"/></svg>分享测评</button></nav></header>
 <main class="wrap" id="top">
+<div id="landing">
 <section class="hero" aria-labelledby="heroTitle">
 <div class="intro">
 <h1 id="heroTitle">你适合哪一种<br><em>AI 产品岗位</em>？</h1>
@@ -496,7 +543,14 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 </div>
 <div id="heroArt" class="hero-art" aria-label="职场人格示例"></div>
 </section>
-<section id="assessment" aria-label="岗位测评">
+<section id="profiles" aria-labelledby="profilesTitle">
+<div class="profiles-head"><h2 id="profilesTitle">典型职场人格</h2>
+<button type="button" class="text-btn" id="allProfiles" aria-haspopup="dialog">查看全部 16 种 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<div id="profileGrid"></div>
+</section>
+</div>
+<section id="assessment" aria-label="岗位测评" hidden>
+<div class="quiz-toolbar"><a href="#top" id="backHome"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>返回首页</a><h1 tabindex="-1" id="quizTitle">AI 产品岗位测评</h1></div>
 <div id="progress"><div class="stepper" id="stepper"></div><div class="meter"><div class="track"><div id="progressBar"></div></div><span id="progressText">0 / 33</span></div></div>
 <form id="quizForm" autocomplete="off">
 <div id="questionList"></div>
@@ -3235,6 +3289,19 @@ function showGuide(code){
  guide.scrollTop=0;
 }
 $('browse').onclick=()=>showGuide();
+$('allProfiles').onclick=()=>showGuide();
+const featured=[
+  ['INTJ','面对一堆新需求，总能找出那个最值得先验证的假设。'],
+  ['ENFP','刚发现一个 AI 新玩法，就能拉上朋友一起做出第一版原型。'],
+  ['ISTJ','两次评测的分数差了几分，第一反应是核对样本和评分标准。'],
+  ['ISFP','连等待生成的十几秒，也想让用户知道进度、随时可以修改。']
+];
+$('profileGrid').innerHTML=featured.map(([code,copy])=>
+  '<button type="button" class="example" data-code="'+code+'" style="'+themed(code)+'" aria-haspopup="dialog">'+
+  '<span class="sample-art" aria-hidden="true">'+portrait(code)+'</span>'+
+  '<span class="sample-label"><strong>'+personas[code].title+'</strong><b>'+code+'</b></span>'+
+  '<span class="sample-copy">'+copy+'</span></button>'
+).join('');
 document.addEventListener('click',e=>{
   const choice=e.target.closest('[data-code]');
   if(choice) showGuide(choice.dataset.code);
@@ -3275,7 +3342,11 @@ function question(q,i){
  }
  return '<article class="question" id="box-'+q.id+'"><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><h3>'+q.text+'</h3>'+html+'</div></article>';
 }
-questionList.innerHTML=chapters.map(([a,b,name,hint],i)=>'<section class="chapter" id="part'+i+'"><div class="chapter-intro"><h2>'+name+'</h2><p>'+hint+'</p></div><div class="paper">'+questions.slice(a,b).map((q,n)=>question(q,n+a)).join('')+'</div></section>').join('');
+function mountQuestions(){
+ if(questionList.children.length)return;
+ questionList.innerHTML=chapters.map(([a,b,name,hint],i)=>'<section class="chapter" id="part'+i+'"><div class="chapter-intro"><h2>'+name+'</h2><p>'+hint+'</p></div><div class="paper">'+questions.slice(a,b).map((q,n)=>question(q,n+a)).join('')+'</div></section>').join('');
+ $('unsure').onclick=()=>{const field=form.elements.q33;if(!field.value.trim())field.value='还没想好';field.dispatchEvent(new Event('input',{bubbles:true}))};
+}
 $('stepper').innerHTML=chapters.map(([a,b,name],i)=>'<button type="button" data-step="'+i+'"><b>'+(i+1)+'</b>'+name+'</button>').join('');
 const stepButtons=[...$('stepper').children];
 const moveTo=(node,block='start')=>node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block});
@@ -3284,7 +3355,6 @@ function goMissing(answers,from=0,to=33) {
  if(missing)moveTo($('box-'+missing.id),'center');return missing;
 }
 stepButtons.forEach((btn,i)=>{btn.onclick=()=>{const [a,b]=chapters[i]; if(!goMissing(getAnswers(),a,b))moveTo($('part'+i));}});
-$('unsure').onclick=()=>{const field=form.elements.q33;if(!field.value.trim())field.value='还没想好';field.dispatchEvent(new Event('input',{bubbles:true}))};
 let lastResult;
 function updateProgress(){
  const answers=getAnswers();
@@ -3303,6 +3373,7 @@ function updateProgress(){
  if(lastResult){results.hidden=true;lastResult=null;}
 }
 function syncStep(){
+ if($('assessment').hidden)return;
  let step=0;
  for(let i=1;i<4;i++)if($('part'+i).getBoundingClientRect().top<window.innerHeight*.42)step=i;
  if(!$('progress').classList.contains('scrolled')&&$('progress').getBoundingClientRect().top<=1)$('progress').classList.add('scrolled');
@@ -3374,7 +3445,43 @@ $('resetBtn').onclick=()=>{
  updateProgress();moveTo($('assessment'));
 };
 $('editAnswer').onclick=()=>moveTo($('assessment'));
-updateProgress();syncStep();
+// Keep the same answer controls when a visitor returns from the gallery or home page.
+function displayPage(){
+ const active=['#assessment','#plan','#results'].includes(location.hash);
+ const entering=$('assessment').hidden;
+ $('landing').hidden=active;
+ $('assessment').hidden=!active;
+ results.hidden=!active||!lastResult;
+ if(!active){
+   const answered=questionList.children.length&&Object.values(getAnswers()).some(hasAnswer);
+   $('start').firstChild.nodeValue=lastResult?'查看报告':answered?'继续测评':'开始测评';
+   if(!entering){window.scrollTo({top:0,behavior:'instant'});$('start').focus({preventScroll:true});}
+   return;
+ }
+ if(entering){
+   mountQuestions();
+   if(!lastResult)updateProgress();
+   if(lastResult){
+     const target=location.hash==='#plan'?$('plan'):results;
+     target.scrollIntoView({behavior:'instant',block:'start'});
+     results.focus({preventScroll:true});
+   }else{
+     const answers=getAnswers();
+     const next=questions.find(q=>!hasAnswer(answers[q.id]));
+     if(Object.values(answers).some(hasAnswer)){
+       const target=next?$('box-'+next.id):$('submit');
+       target.scrollIntoView({behavior:'instant',block:'center'});
+       (next?target.querySelector('input,textarea'):target).focus({preventScroll:true});
+     }else{
+       window.scrollTo({top:0,behavior:'instant'});
+       $('quizTitle').focus({preventScroll:true});
+     }
+   }
+   syncStep();
+ }
+}
+window.addEventListener('hashchange',displayPage);
+displayPage();
 </script>
 </body>
 </html>
