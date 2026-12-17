@@ -322,6 +322,14 @@ html:has(dialog[open]){overflow:hidden}
   gap: 12px;
 }
 #plan .pl-head { flex-wrap: wrap; }
+#plan .pl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+#plan .pl-hint { margin-top: 8px; font-size: 14px; color: var(--pl-mute); }
 #plan h2 { font-size: clamp(21px, 2.35vw, 26px); font-weight: 750; line-height: 1.4; }
 #plan :is(select, .pl-copy) {
   max-width: 100%;
@@ -453,6 +461,7 @@ html:has(dialog[open]){overflow:hidden}
   resize: vertical;
 }
 @media (max-width: 620px) {
+  #plan .pl-filters { width: 100%; }
   #plan select { width: 100%; font-size: 16px; }
   #plan .pl-list li { display: block; padding: 20px 0; }
   #plan .pl-list li:not(:last-child)::before, #plan .pl-list li + li .pl-text::before { display: none; }
@@ -527,11 +536,140 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
   .pc-actions { gap: 6px; }
   .pc-dialog .pc-actions > * { font-size: 14px; }
 }
+
+/* Report overview */
+.report-nav,.report-nav a,.score-pair,.role-card,.history-row,.history-open,.history-footer,#savedDraft{display:flex;align-items:center}
+.report-nav{gap:24px;padding-inline:3px}
+.report-nav a{color:#5544da;gap:6px;font-size:14px;font-weight:650;margin-right:auto}
+.report-nav>*{min-height:36px}
+#reportNote,#saveNote,#historyNotice{font-size:13px;color:#5c6483}
+#reportNote{margin-top:-10px}
+#saveNote{margin-left:auto;white-space:nowrap}
+#results{margin-top:24px;gap:14px}
+.summary{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:19px 5%;padding:35px 5% 34px 3%;position:relative;background:linear-gradient(115deg,var(--light) 30%,#ffffff80),var(--light)}
+.result-art{grid-row:1 / 4;margin:0 0 -34px;align-self:end;position:relative;background:linear-gradient(165deg,#ffffff99,#ffffff08);border-radius:50% 50% 0 0}
+.result-art:has(.multi){align-self:center;margin:0;background:none}
+.summary .multi{gap:6px;display:grid;grid-template-columns:1fr 1fr}
+.summary .multi img{width:100%;border-radius:17%}
+.style-copy{padding:0;position:relative}
+.style-copy h2{font-size:clamp(24px,3vw,36px);line-height:1.25}
+.style-copy h2 strong{letter-spacing:-.025em}
+.style-copy .eyebrow{margin:0 0 5px;font-weight:600;color:var(--ink)}
+.role-card{border-radius:16px;background:#ffffffcf;padding:18px 20px;gap:10px;color:#1d2243;align-self:start}
+.role-card span{font-size:13px;color:#636981;display:block;white-space:nowrap;line-height:1.6}
+.job-title{flex:1}
+#roleHeadline{font-size:clamp(18px,1.8vw,23px);line-height:1.45;letter-spacing:-.035em;margin-top:4px;text-wrap:pretty}
+.score-pair{gap:21px}
+.score-pair>div{padding-left:16px;border-left:1px solid #dcdfea}
+.score-pair strong{font:750 29px/1.18 Arial,sans-serif;display:block;color:var(--accent);margin-top:4px}
+.score-pair small{font-weight:600;font-size:13px}
+.summary .primary{background:var(--accent);box-shadow:0 4px 14px #21236218}
+.summary .secondary{color:var(--ink);border:1px solid #ffffffef}
+.summary .buttons>*:hover{box-shadow:0 5px 14px #24234a1c}
+.panel p.persona-lead{font-size:16px;color:#333a5c;margin:0 0 20px;border-bottom:1px solid var(--line);padding-bottom:17px;font-weight:550}
+#plan:focus{outline:none}
+@media(max-width:970px){
+ .summary{padding:24px 24px 24px 18px;gap:15px 4%;grid-template-columns:minmax(0,36%) minmax(0,1fr)}
+ .result-art{margin-bottom:-24px;align-self:end}
+ .role-card{display:block;padding:14px 18px}
+ .score-pair{margin-top:10px;border-top:1px solid var(--line);padding-top:11px;gap:0}
+ .score-pair>div{width:50%;padding-left:20px}
+ .score-pair>div:first-child{padding-left:0;border:0}
+ .score-pair strong{font-size:25px;margin-top:1px}
+ .summary .buttons{gap:8px}
+ .summary .buttons>*{padding-inline:14px}
+}
+@media(max-width:680px){
+ .summary{display:grid;text-align:left;padding:12px 16px 19px;grid-template-columns:38% minmax(0,1fr);gap:0 14px}
+ .style-copy{align-self:center}
+ .style-copy .eyebrow{font-size:12px}
+ .style-copy h2{font-size:clamp(20px,5.6vw,24px)}
+ .style-copy h2 strong{display:block;font-size:clamp(29px,8vw,37px);line-height:1.08;margin:0 0 3px}
+ .result-art{grid-row:1;margin:0 auto;width:100%;max-width:172px;align-self:end}
+ .result-art:has(.multi){margin:4px auto 10px}
+ .role-card,.summary .buttons{grid-column:1/-1}
+ .role-card{border-radius:13px;padding:13px 16px 14px;z-index:1}
+ #roleHeadline{font-size:20px;margin-top:1px}
+ .role-card span{font-size:12px}
+ .score-pair>div{display:flex;align-items:center;flex-direction:column}
+ .score-pair>div:nth-child(2){padding:0}
+ .score-pair strong{font-size:27px}
+ .summary .buttons{margin-top:14px;display:grid;grid-template-columns:1fr 1fr}
+ .summary .buttons>*{padding:10px 2px;min-height:44px;gap:6px;border-radius:10px}
+ .report-nav{gap:16px}
+ .report-nav .text-btn,.report-nav a{font-size:13px}
+ #results{margin-top:10px;gap:9px;scroll-margin-top:6px}
+ .panel p.persona-lead{font-size:15px;margin-bottom:14px;padding-bottom:13px}
+ #reportNote{margin:0;font-size:12px}
+}
+@media(max-width:490px){
+ .nav-link .icon{display:none}
+ nav{gap:13px}
+ #saveNote{font-size:12px}
+ .quiz-toolbar{gap:10px}
+ #quizTitle{font-size:15px;padding-left:10px}
+}
+@media(max-width:374px){
+ nav{gap:10px}
+ .nav-link{font-size:12px}
+ .brand{font-size:14px;gap:5px}
+ .brand svg{width:23px}
+ #quizTitle{font-size:14px;padding-left:7px}
+ #backHome{font-size:12px;gap:3px}
+ .quiz-toolbar{gap:7px}
+ #saveNote{font-size:11px}
+ .summary{padding:10px 12px 14px;column-gap:10px}
+ .summary .buttons>*{font-size:13px}
+ .role-card{padding:12px}
+ #roleHeadline{font-size:18px}
+ .report-nav{gap:10px}
+}
+/* Saved reports */
+#historyDialog{max-width:610px}
+#historyNotice{margin-bottom:16px;font-size:14px;line-height:1.6}
+#savedDraft{justify-content:space-between;gap:12px;margin-bottom:16px;padding:10px 14px;background:#f1efff;border-radius:12px}
+.history-row{gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.history-open{text-align:left;gap:15px;flex:1 1 auto;padding:4px 0}
+.history-open strong,.history-open span span{display:block}
+.history-open strong{font-size:17px;line-height:1.65}
+.history-role{font-size:14px;color:#2e3555}
+.history-date,.history-scores{font-size:13px;color:#626a84}
+.history-scores{margin-top:3px}
+.history-thumb{width:87px;height:94px;flex-shrink:0;border-radius:14px;background:var(--light);color:var(--ink);display:grid;place-items:center;overflow:hidden;font-weight:700}
+.history-thumb img{width:100%;height:auto;mix-blend-mode:multiply;align-self:end}
+.history-actions{display:grid;justify-items:end;gap:5px;flex-shrink:0}
+.history-view{font-size:14px;color:#5241d0;font-weight:600;min-height:36px}
+.history-open:hover strong,.history-view:hover{color:var(--accent)}
+[data-delete-id],#clearHistory,#discardDraft{font-size:13px;color:#656984;min-height:34px}
+[data-delete-id]:hover,#clearHistory:hover,#discardDraft:hover{color:#be3826}
+.history-footer{border-top:1px solid var(--line);padding-top:17px;gap:16px}
+#exitHistory{margin-left:auto;min-height:42px;font-size:14px}
+.no-reports{text-align:center;padding:28px 4px 35px;font-size:18px;font-weight:700}
+.no-reports span{font-size:14px;color:var(--muted);font-weight:400}
+@media(max-width:540px){
+ #historyDialog{padding:0 15px 16px}
+ #historyNotice{font-size:13px}
+ .history-open{gap:10px}
+ .history-open strong{font-size:15px}
+ .history-date,.history-scores{font-size:12px}
+ .history-row{gap:4px;padding:9px 0}
+ .history-role,.history-view{font-size:13px}
+ .history-thumb{width:62px;height:73px;border-radius:10px;font-size:13px}
+ .history-actions{gap:12px}
+}
+@media(max-width:360px){
+ .history-thumb{width:47px;height:59px;font-size:11px}
+ .history-open{gap:6px}
+ .history-open strong{font-size:14px}
+ .history-scores{font-size:11px}
+ .history-view{font-size:12px}
+}
 </style>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#top"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5749df"/><path d="M20 6L33 32 20 25 7 32Z" fill="white"/><path d="M20 6V25L33 32Z" fill="#c3befc"/></svg>AI 职场人格</a>
 <button class="nav-link" id="browse"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>人格图鉴</button>
+<button class="nav-link" id="historyBtn" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18M12 7v5l3 2"/></svg>历史报告</button>
 <button class="nav-link" id="qrShareBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 12v8h16v-8"/></svg>分享测评</button></nav></header>
 <main class="wrap" id="top">
 <div id="landing">
@@ -539,7 +677,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 <div class="intro">
 <h1 id="heroTitle">你适合哪一种<br><em>AI 产品岗位</em>？</h1>
 <p>从 16 种职场人格中认识自己，探索 6 类 AI 岗位，<br class="wide">收获一份为期四周的项目实战计划。</p>
-<div class="launch"><a class="primary" href="#assessment" id="start">开始测评<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><span>33 题 · 免费 · 无需登录</span></div>
+<div class="launch"><a class="primary" href="#assessment" id="start">开始测评<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><span id="launchHint">33 题 · 免费 · 无需登录</span><button class="text-btn" id="newAssessment" type="button" hidden>重新测评</button></div>
 </div>
 <div id="heroArt" class="hero-art" aria-label="职场人格示例"></div>
 </section>
@@ -550,7 +688,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 </section>
 </div>
 <section id="assessment" aria-label="岗位测评" hidden>
-<div class="quiz-toolbar"><a href="#top" id="backHome"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>返回首页</a><h1 tabindex="-1" id="quizTitle">AI 产品岗位测评</h1></div>
+<div class="quiz-toolbar"><a href="#top" id="backHome"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>返回首页</a><h1 tabindex="-1" id="quizTitle">AI 产品岗位测评</h1><span id="saveNote" role="status"></span></div>
 <div id="progress"><div class="stepper" id="stepper"></div><div class="meter"><div class="track"><div id="progressBar"></div></div><span id="progressText">0 / 33</span></div></div>
 <form id="quizForm" autocomplete="off">
 <div id="questionList"></div>
@@ -560,12 +698,21 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 </form>
 </section>
 <section id="results" hidden tabindex="-1" aria-label="测评报告">
+<div class="report-nav"><a href="#top" id="reportHome"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>返回首页</a><button class="text-btn" id="reportHistory" aria-haspopup="dialog">历史报告</button><button class="text-btn" id="startOver">重新测评</button></div>
+<p id="reportNote" hidden></p>
 <div id="report"></div>
 <section id="plan"></section>
-<div class="buttons result-end"><button type="button" class="secondary" id="editAnswer">检查答案</button><button class="primary" id="posterAgain">保存人格海报</button></div>
+<div class="buttons result-end"><button type="button" class="secondary" id="editAnswer">检查答案</button><a href="#top" class="secondary" id="leaveReport" hidden>返回首页</a><button class="primary" id="posterAgain">保存人格海报</button></div>
 </section>
 <footer>AI 职场人格<span>基于自评的职业探索工具，仅供参考。结果不代表心理诊断或录用概率。</span></footer>
 </main>
+<dialog id="historyDialog" class="modal" aria-labelledby="historyTitle" aria-describedby="historyNotice">
+<div class="modal-top"><h2 id="historyTitle">历史报告</h2><button class="close" autofocus aria-label="关闭历史报告">×</button></div>
+<p id="historyNotice"></p>
+<div id="savedDraft" hidden><button class="text-btn" id="resumeDraft"></button><button id="discardDraft">删除草稿</button></div>
+<div id="historyList"></div>
+<div class="history-footer"><button id="clearHistory">清空历史报告</button><button class="primary" id="exitHistory">开始测评</button></div>
+</dialog>
 <dialog id="guide" class="modal" aria-labelledby="guideTitle"><div class="modal-top"><h2 id="guideTitle">16 种职场人格</h2><button class="close" aria-label="关闭图鉴" autofocus>×</button></div><div id="character"></div><div id="collection"></div></dialog>
 <dialog id="qrDialog" class="modal" aria-labelledby="shareTitle"><div class="modal-top"><h2 id="shareTitle">分享测评</h2><button autofocus class="close" aria-label="关闭">×</button></div><img id="shareQR" alt="扫码打开 AI 职场人格测评"><p>扫码或长按保存二维码，邀请朋友一起测。</p><div class="buttons"><button class="secondary" id="qrShare"><span id="qrShareLabel">复制二维码</span></button><button class="primary" id="linkShare">复制链接</button></div><input aria-label="测评链接" value="https://personality.kiraown.com/" readonly hidden></dialog>
 <script>    const ASSESSMENT_URL = "https://personality.kiraown.com/";
@@ -1883,7 +2030,7 @@ const workstyle = {
   ESFP: {gift:'能用一个现场例子让观众马上掏出手机跟着试', blind:'演示结束后，看看没人指导时新用户能否独立做出第一份作品。', partner:'ISFJ', why:'你带大家现场体验，搭档记录跟不上进度的具体环节。'}
 };
 
-/* The plan never reads individual answers. Only per-role checkmarks persist. */
+/* Match interests locally. Only use curated scenarios in the plan and clipboard. */
 (() => {
   const tracks = {
     app: {
@@ -1941,8 +2088,155 @@ const workstyle = {
       ]
     }
   };
+
+  // Each role gets its own exercise, source material and failure case.
+  const general = { id: "general", name: "通用场景" };
+  const industries = [
+    {
+      id: "hardware", name: "智能硬件",
+      match: /硬件|眼镜|音箱|音响|耳机|手表|手环|(?:智能|ai)(?:设备|家居|玩具|座舱|终端|手机)|穿戴|机器人|物联网|具身智能|端侧|车载|车机|无人机|iot|hardware/i,
+      app: ["智能眼镜语音速记助手","模拟口述片段","保存并回看笔记","断网后笔记丢失","本地暂存并提示同步状态"],
+      model: ["智能音箱指令解析","模拟语音转写","设备名、动作和参数","把电视对白当作指令"],
+      eval: ["耳机语音控制","模拟口令","指令与预期动作","把暂停听成切歌","背景噪声、连续改口、非指令闲聊"],
+      solution: ["展厅","机器人导览","访客选展品","讲解员","讲解被打断","记住展品编号和断点"],
+      growth: ["智能手表","完成首次配对","选型号、授权、连接确认","权限被拒","模拟配对指引","重复连接次数"],
+      ops: ["智能家居体验营","在模拟器里联动两盏灯","场景配置图","灯光未按条件触发"]
+    },
+    {
+      id: "education", name: "教育",
+      match: /教育|教学|教研|教培|教辅|教师|老师|学校|学生|校园|学习(?:机|助手|工具|产品|平台|应用|场景|辅导)|课堂|答疑|备课|课程|课件|作业|试题|错题|题库|刷题|辅导|口语|英语|语言陪练|培训|留学|考研|背词|背单词|k[-–]?12|edtech|education/i,
+      app: ["错题分步提示助手","自编错题和错误解法","根据提示独立订正","首条提示泄露答案","先指出出错步骤，再按需展开思路"],
+      model: ["教材问答","自编知识点讲义和问题","知识点、引用原句和章节","引用错误章节"],
+      eval: ["作文批改反馈","自编作文片段","原句、修辞和可改之处","把修辞误判为语病","比喻、倒装、真实语病"],
+      solution: ["教研组","分班推送课件","教师提交备课材料","年级组长","课件与年级不符","校验班级并退回教师确认"],
+      growth: ["口语陪练","完成首轮对话","选话题、读例句、查看反馈","不知如何开口","首句跟读示例","跳过反馈的比例"],
+      ops: ["七天错词复习挑战","间隔一天复习同一组错词","错词复习卡","只打卡却没复习"]
+    },
+    {
+      id: "voice", name: "语音办公",
+      match: /语音|语记|听写|录音|转写|转录|速记|会议|纪要|办公助手|智能办公|办公效率|ai办公|播客转文|asr|speech/i,
+      app: ["会议决议回听助手","自编带时间戳的会议对白","从决议跳回原句","把提议当成决议","保留证据片段并让主持人确认"],
+      model: ["会议待办提取","模拟会议转写稿","任务、负责人和截止日","把未定日期写成明确期限"],
+      eval: ["多人会议转写","虚构对话脚本","发言角色与原话","把发言人标错","抢话、改口、同音词"],
+      solution: ["项目组","会后派发待办","主持人提交转写稿","会议主持人","责任人不明确","暂缓派发并标记待确认"],
+      growth: ["语音笔记","导出首份纪要","选示例、校对、导出","转写等待过久","可预览的转写样例","导出后返工比例"],
+      ops: ["一分钟语音整理赛","把模拟口述稿整理成待办","行动清单","口述中的改口被忽略"]
+    },
+    {
+      id: "commerce", name: "电商零售",
+      match: /电商|跨境|零售|网店|网购|商品|购物|导购|带货|卖货|选品|店铺|商城|商家|淘宝|天猫|京东|拼多多|亚马逊|独立站|shopify|e-?commerce/i,
+      app: ["商品规格对比助手","虚构商品详情页","选出符合条件的规格","单位不同导致误比","统一单位并标出缺失参数"],
+      model: ["商品卖点提取","虚构商品说明书","材质、尺寸和证据原句","捏造未标注的功能"],
+      eval: ["售前导购问答","虚构商品资料和咨询","购买条件与可选规格","推荐超出预算的商品","预算限制、缺货、组合套装"],
+      solution: ["网店客服","退换货工单分流","顾客发起模拟退货","售后主管","订单与商品不符","暂停流转并核对商品编号"],
+      growth: ["选品助手","保存首张对比表","选类目、添加商品、保存","找不到可比商品","同类商品样例","删表比例"],
+      ops: ["小店上新共创营","把虚构商品资料写成卖点卡","上新文案","文案夸大功效"]
+    },
+    {
+      id: "finance", name: "金融服务",
+      match: /金融|银行|保险|理财|证券|基金|投研|信贷|贷款|支付|风控|财务|账单|记账|fintech|financ/i,
+      app: ["模拟账单分类助手","虚构消费明细","核对并修改消费分类","退款算成二次支出","关联原订单并单列退款"],
+      model: ["账单字段提取","虚构账单截图的文字稿","日期、金额与收支方向","混淆退款和支出"],
+      eval: ["账单摘要","虚构流水","收支项和应计笔数","重复计算同笔交易","撤销、退款、同额多笔"],
+      solution: ["银行客服","账单疑问分流","客户提交虚构账单疑问","值班主管","出现异常扣款争议","停止自动回复并交人工核实"],
+      growth: ["模拟记账工具","核对首份收支表","载入样例、改分类、确认","看不懂收支方向","带颜色的收支示例","分类纠错次数"],
+      ops: ["账单识错挑战","从模拟月报中找出重复记录","纠错对照表","误删同额的不同交易"]
+    },
+    {
+      id: "content", name: "内容创作",
+      match: /内容创作|创作者|内容运营|内容生成|创作工具|创意|自媒体|新媒体|视频|剪辑|绘图|文案|写作|图文|绘画|设计师|生图|小红书|抖音|公众号|播客|影视|音乐|多媒体|aigc|ugc|creator/i,
+      app: ["短视频分镜助手","原创故事梗概","编辑并导出分镜","镜头遗漏关键转折","逐段对照原稿并允许补镜头"],
+      model: ["图文标题生成","原创短文","主角、事件和原文依据","标题夸大原文结论"],
+      eval: ["视频字幕生成","虚构对白和时间轴","台词与起止时间","字幕与画面错位","快语速、静音、双人对白"],
+      solution: ["编辑部","稿件初审","作者提交原创草稿","责任编辑","引文没有来源","定位原句并退回补证"],
+      growth: ["短视频脚本工具","导出首份脚本","选题、改写、导出","不知道如何起稿","可填空的开场模板","未修改直接导出比例"],
+      ops: ["一稿三写工作坊","将原创短文改成三种开场","开场对照稿","改写偏离原意"]
+    },
+    {
+      id: "enterprise", name: "企业服务",
+      match: /企业|企服|协同|办公|工作流|知识库|客服|供应链|工单|商用软件|人力资源|销售管理|工业软件|数字化转型|saas|to[-_]?b|b端|b2b|crm|erp|enterprise/i,
+      app: ["企业制度检索助手","自编差旅制度","找到适用条款并回看原文","引用已失效版本","标明生效日并突出最新条款"],
+      model: ["工单路由","虚构工单和职责表","问题类型、团队和分派依据","跨部门问题只派给一方"],
+      eval: ["知识库权限问答","虚构文档和角色表","角色与可见段落","跨权限引用内容","普通员工、主管、访客"],
+      solution: ["企业 IT 团队","账号开通审批","部门提交模拟申请","权限管理员","申请超出岗位权限","拦截并退回补充审批"],
+      growth: ["工作流工具","跑通首个审批流","选模板、配置角色、试运行","分不清审批角色","带虚拟角色的流程模板","试运行报错率"],
+      ops: ["知识库共建日","用虚构制度写一条有出处的问答","知识卡","引用了过期条款"]
+    }
+  ];
+  function findIndustry(text) {
+    const value = typeof text === "string" ? text.normalize("NFKC").replace(/\s+/g, "") : "";
+    // Prefer the target in phrases such as “从电商转到教育”.
+    const target = value
+      .replace(/(?:不想|不做|不考虑|排除|不喜欢)[^，。；、,;但]*/g, "")
+      .split(/转向|转到|转做|转行(?:做|去)?|想(?:进入|转去|从事|做|去)|更喜欢|更倾向|首选/).pop();
+    return industries.find(d => d.match.test(target)) || general;
+  }
+  window.detectIndustry = text => {
+    const { id, name } = findIndustry(text);
+    return { id, name };
+  };
+
+  // The weekly method follows the role. The scenario supplies concrete tasks and acceptance checks.
+  const exercises = {
+    app([tool, sample, goal, risk, fix]) {
+      return { project: "做一个" + tool, weeks: [
+        ["拆解使用过程",`准备 5 组${sample}，画出用户如何${goal}。`,`${tool}流程图`,`标出 2 个卡点，复现一次「${risk}」。`],
+        ["做出可试用的原型",`让用户能${goal}。遇到异常时，${fix}。`,"可点击原型与异常提示",`重跑 5 组样例，记录每组能否${goal}。`],
+        ["观察独立试用",`请 3 人用样例试试${tool}，只记操作步骤和耗时。`,"任务观察表",`统计独立完成人数，检查「${risk}」出现了几次。`],
+        ["验证一次改动",`修复最影响用户${goal}的问题，再跑同一组任务。`,`${tool}演示与复盘`,`对比两版耗时、完成率和异常次数，展示如何${fix}。`]
+      ] };
+    },
+    model([task, source, fields, risk]) {
+      return { project: "让" + task + "结果有据可查", weeks: [
+        ["建立测试集",`用${source}准备 20 条样本，逐条标出${fields}。`,`${task}样本表`,"留出 5 条复测，另含至少 3 条信息不足的样本。"],
+        ["只改一个变量",`固定模型，用 15 条样本对比自由回答和按字段输出${fields}的效果。`,"两版输出与提示词",`保留每条耗时，逐条检查是否出现「${risk}」。`],
+        ["分析失败样本",`核对${source}，区分漏提取、无依据补全和合理拒答。`,`${task}错误分布表`,"按版本列出正确条数、总数和平均耗时，给出一个修正方案。"],
+        ["复测并定边界",`在 5 条留出样本上对比修正前后结果，重点排查「${risk}」。`,"版本选择说明",`列出${fields}的核验结果，写清何时转人工。`]
+      ] };
+    },
+    eval([task, source, expected, risk, cases]) {
+      return { project: `评测${task}能否避免「${risk}」`, weeks: [
+        ["设计边界样本",`用${source}构造 30 条样本，覆盖${cases}。`,`${task}评测集`,`逐条编号并标记${expected}，每类预留 2 条复测。`],
+        ["统一判定标准",`写清怎样才算「${risk}」，各给出一条正例和反例。`,"标注规则与对照样例",`对照${expected}独立复标 6 条样本，记录并处理分歧。`],
+        ["定位主要错误",`评完 24 条开发样本，按${cases}分组统计。`,`${task}错例表`,`每组报告样本数和「${risk}」的次数，列出可追溯编号。`],
+        ["验证改进效果",`针对最差一组改进规则，用留出的 6 条样本复测${task}。`,"两版评测报告",`逐条核对${expected}，说明错误增减及样本局限。`]
+      ] };
+    },
+    solution([team, process, start, owner, risk, fix]) {
+      return { project: `为${team}设计${process}方案`, weeks: [
+        ["画清交接点",`用虚构案例，从${start}开始，画出${process}的全过程。`,`${team}现状流程图`,`标出 2 处等待，写清${owner}何时介入。`],
+        ["划分人机职责",`遇到「${risk}」时，设计如何${fix}。`,"流程原型与权限表",`每步列明输入、输出和可见角色，标出${owner}的接手入口。`],
+        ["模拟一轮试点",`演练 10 次${process}，其中 3 次模拟「${risk}」。`,"试点记录与工时估算",`核对 3 次异常能否交给${owner}，区分实测耗时与业务量假设。`],
+        ["向团队演示",`向${team}演示正常流程，再演示如何${fix}。`,`${process}试点建议书`,`写清${owner}的复核量、试点门槛和暂停条件。`]
+      ] };
+    },
+    growth([tool, goal, path, issue, idea, guard]) {
+      return { project: `让更多${tool}新用户${goal}`, weeks: [
+        ["拆解首次体验",`用虚构样例走一遍${path}，记录每一步的阻力。`,`${tool}首次使用路径图`,`定义「${goal}」的统计人数、分母和时间范围。`],
+        ["验证流失假设",`假设用户因「${issue}」退出，对比原版和加入${idea}的版本。`,"两版引导原型",`只改一处，写清如何监测${guard}。`],
+        ["小范围试用",`请 5 人用样例尝试${goal}，只记录操作和退出原因。`,"分步完成人数表",`逐步核对${path}的人数，区分观察与推测。`],
+        ["设计下一轮实验",`根据试用结果修改${idea}，拟定随机分组方案。`,`${tool}实验提案`,`列出成功门槛、观察期和${guard}恶化时的停止条件。`]
+      ] };
+    },
+    ops([event, goal, artifact, issue]) {
+      return { project: "试跑一次" + event, weeks: [
+        ["设计参与任务",`用虚构素材示范如何${goal}，整理新手可能遇到的困难。`,`${event}任务卡`,`提供合格的${artifact}样例，写清怎样避免「${issue}」。`],
+        ["打磨新手引导",`请 1 人只看任务卡制作${artifact}，记录不清楚的步骤。`,"邀请文案与操作示例",`修正一处卡点，确认体验者能独立${goal}。`],
+        ["小范围试跑",`邀请 5 人试跑${event}，只记录匿名人数和作品问题。`,"报名与提交记录",`核对开始、提交、合格人数，统计「${issue}」出现次数。`],
+        ["留下一份复用手册",`对照${artifact}的合格标准，改写最容易让人放弃的一步。`,`${event}复盘手册`,`展示两版示例，给出下次提高${artifact}合格率的验证办法。`]
+      ] };
+    }
+  };
+  const options = [general, ...industries];
+  const getPlan = (role, industry) => industry === general ? tracks[role] : exercises[role](industry[role]);
+  window.planPreview = (roleId, text, industryId) => {
+    if (!Object.prototype.hasOwnProperty.call(tracks, roleId)) return null;
+    const industry = options.find(d => d.id === industryId) || findIndustry(text);
+    const plan = getPlan(roleId, industry);
+    return { project: plan.project, first: plan.weeks[0][1] };
+  };
   const memory = new Map();
-  const keyFor = id => "workplace_personality.plan.v1." + id;
+  const keyFor = (id, industry) => "workplace_personality.plan.v1." + id + (industry === general ? "" : "." + industry.id);
   function make(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -1966,19 +2260,33 @@ const workstyle = {
       const isFirst = !index && !result.ambiguous && (!roles[1] || role.score > roles[1].score);
       chooser.add(new Option(role.name + (isFirst ? " · 首推" : ""), role.id));
     }
-    head.append(title, chooser);
+    const previous = result.planSelection || {};
+    if (roles.some(d => d.id === previous.role)) chooser.value = previous.role;
+    const industryChooser = make("select");
+    industryChooser.setAttribute("aria-label", "切换行动计划的行业场景");
+    for (const {id, name} of options) industryChooser.add(new Option(name, id));
+    const matched = findIndustry(result.selfChoice);
+    industryChooser.value = options.find(d => d.id === previous.industry)?.id || matched.id;
+    const filters = make("div", "pl-filters");
+    filters.append(chooser, industryChooser);
+    head.append(title, filters);
+    const hint = make("p", "pl-hint");
     const body = make("div", "pl-body");
-    section.replaceChildren(head, body);
+    section.replaceChildren(head, hint, body);
 
     function display() {
       const role = roles.find(item => item.id === chooser.value);
+      const industry = options.find(d => d.id === industryChooser.value) || general;
+      hint.textContent = matched !== general && matched === industry
+        ? "已根据你的心仪方向匹配「" + matched.name + "」。岗位和行业都可以单独切换。"
+        : "切换岗位或行业，试试不同的项目。";
       body.replaceChildren();
       if (!role) {
-        body.append(make("p", "pl-intro", "从感兴趣的方向开始，也可以切换岗位，对比每周要做的事。"));
+        body.append(make("p", "pl-intro", "多个岗位得分相同，选一个感兴趣的方向查看四周任务。"));
         return;
       }
-      const { project, weeks } = tracks[role.id];
-      const key = keyFor(role.id);
+      const { project, weeks } = getPlan(role.id, industry);
+      const key = keyFor(role.id, industry);
       let bits = memory.get(key) || 0;
       let local = true;
       if (!memory.has(key)) {
@@ -2002,7 +2310,7 @@ const workstyle = {
       function refresh() {
         const n = weeks.reduce((t, _, i) => t + ((bits >> i) & 1), 0);
         status.textContent = n === 4 ? "4 / 4 周已完成" : "已完成 " + n + " / 4 周";
-        note.textContent = local ? "勾选后按岗位保存进度，仅限本机浏览器。" : "浏览器存储不可用，进度仅在本页保留。";
+        note.textContent = local ? "进度按岗位和行业分别保存，仅限本机浏览器。" : "浏览器存储不可用，进度仅在本页保留。";
       }
       weeks.forEach(([name, action, output, criteria], i) => {
         const row = make("li");
@@ -2045,7 +2353,7 @@ const workstyle = {
         list.append(row);
       });
       copy.addEventListener("click", async () => {
-        const lines = [role.name + " · 四周行动计划", project];
+        const lines = [role.name + (industry === general ? "" : " · " + industry.name) + " · 四周行动计划", project];
         weeks.forEach(([name, action, output, criteria], i) => {
           lines.push("", (bits & (1 << i) ? "[✓] " : "[ ] ") + "第 " + (i + 1) + " 周 · " + name, action, "交付  " + output, "验收  " + criteria);
         });
@@ -2070,7 +2378,13 @@ const workstyle = {
       refresh();
       body.append(info, list, foot);
     }
-    chooser.addEventListener("change", display);
+    function change() {
+      display();
+      const detail = {role: chooser.value, industry: industryChooser.value};
+      section.dispatchEvent(new CustomEvent("planchange", { detail, bubbles: true }));
+    }
+    chooser.addEventListener("change", change);
+    industryChooser.addEventListener("change", change);
     display();
   };
 })();
@@ -2293,6 +2607,92 @@ const workstyle = {
       el('retry').onclick = () => openPoster(result);
     }
   };
+})();
+
+// Only store valid responses and plan choices. A saved report never enters the submission path.
+const localReports=(()=>{
+ const key='workplace_personality.reports.v1';
+ const max=10;
+ let persistent=true;
+ const empty=()=>({draft:null,active:null,history:[]});
+ function clean(raw){
+   if(!raw||typeof raw!=='object')return null;
+   const answers={};
+   for(const q of questions){
+     const v=raw[q.id];
+     const ok=typeof v==='string'&&(q.type==='text'?v.length<=180:
+       q.type==='likert'?/^[1-5]$/.test(v):q.type==='choice'?v==='left'||v==='right':q.options.some(o=>o.value===v));
+     answers[q.id]=ok?v:null;
+   }
+   return Object.values(answers).some(hasAnswer)?answers:null;
+ }
+ function selection(raw){
+   if(raw&&(raw.role===''||roles.some(r=>r.id===raw.role))&&typeof raw.industry==='string'&&/^[a-z0-9_-]{1,40}$/i.test(raw.industry))
+     return {role:raw.role,industry:raw.industry};
+   return null;
+ }
+ function read(){
+   let json;
+   try{json=localStorage.getItem(key)}catch{persistent=false;return empty()}
+   if(!json)return empty();
+   const saved=empty();
+   try{
+     const data=JSON.parse(json);
+     saved.draft=clean(data?.draft);
+     if(Array.isArray(data?.history))for(const item of data.history.slice(0,max)){
+       if(!item||typeof item.id!=='string'||!/^[a-z0-9-]{6,60}$/.test(item.id)||
+         !Number.isSafeInteger(item.at)||item.at<0||item.at>8640000000000000)continue;
+       const answers=clean(item.answers);
+       if(answers&&Object.values(answers).every(hasAnswer)&&!saved.history.some(x=>x.id===item.id))
+         saved.history.push({id:item.id,at:item.at,answers,planSelection:selection(item.planSelection)});
+     }
+     if(!saved.draft&&saved.history.some(x=>x.id===data?.active))saved.active=data.active;
+   }catch{}
+   return saved;
+ }
+ let data=read();
+ function write(){
+
+   try{
+     if(!data.draft&&!data.history.length)localStorage.removeItem(key);
+     else localStorage.setItem(key,JSON.stringify(data));
+     persistent=true;
+   }catch{persistent=false}
+ }
+ function refresh(){if(persistent)data=read()}
+ const get=id=>data.history.find(x=>x.id===id);
+ const same=(a,b)=>questions.every(q=>q.type==='text'?(a[q.id]||'').trim()===(b[q.id]||'').trim():a[q.id]===b[q.id]);
+ return {
+   get persistent(){return persistent},get draft(){return data.draft},
+   get active(){return get(data.active)},get list(){return data.history},
+   get count(){return data.draft?Object.values(data.draft).filter(hasAnswer).length:0},
+   get,refresh,
+   save(answers){
+     const draft=clean(answers);
+     if(draft&&data.draft&&same(data.draft,draft)&&data.draft.q33===draft.q33)return;
+     refresh();
+     data.draft=draft;data.active=null;write();
+   },
+   complete(answers){
+     refresh();
+     const existing=data.history.find(x=>same(x.answers,answers));
+     const item=existing||{id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),at:Date.now(),answers:clean(answers)};
+     data.history=[item,...data.history.filter(x=>x!==existing)].slice(0,max);
+     data.active=item.id;data.draft=null;write();
+     return item;
+   },
+   updatePlan(id,choice){
+     refresh();
+     const item=get(id);
+     if(item){item.planSelection=selection(choice);write()}
+   },
+   remove(id){
+     refresh();
+     data.history=id?data.history.filter(x=>x.id!==id):[];
+     if(!get(data.active))data.active=null;
+     write();
+   }
+ };
 })();
 
 const $ = id=>document.getElementById(id);
@@ -3355,7 +3755,7 @@ function goMissing(answers,from=0,to=33) {
  if(missing)moveTo($('box-'+missing.id),'center');return missing;
 }
 stepButtons.forEach((btn,i)=>{btn.onclick=()=>{const [a,b]=chapters[i]; if(!goMissing(getAnswers(),a,b))moveTo($('part'+i));}});
-let lastResult;
+let displayedId=null;
 function updateProgress(){
  const answers=getAnswers();
  const done=questions.map(q=>hasAnswer(answers[q.id]));
@@ -3370,7 +3770,7 @@ function updateProgress(){
  });
  if(alertBox.textContent)alertBox.textContent=count===33?'':'还有 '+(33-count)+' 题未完成';
  document.querySelectorAll('.question.marked').forEach(el=>el.classList.toggle('marked',!hasAnswer(answers[el.id.slice(4)])));
- if(lastResult){results.hidden=true;lastResult=null;}
+
 }
 function syncStep(){
  if($('assessment').hidden)return;
@@ -3381,8 +3781,16 @@ function syncStep(){
  stepButtons.forEach((b,i)=>{if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
 }
 window.addEventListener('scroll',syncStep,{passive:true});
-form.addEventListener('input',updateProgress);
-form.addEventListener('change',updateProgress);
+function answerChanged(){
+ const answers=getAnswers();
+ if(localReports.active&&questions.every(q=>localReports.active.answers[q.id]===answers[q.id]))return;
+ localReports.save(answers);
+ if(displayedId)hideReport();
+ if(location.hash!=='#assessment')history.replaceState(null,'','#assessment');
+ updateProgress();updateSaveStatus();
+}
+form.addEventListener('input',answerChanged);
+form.addEventListener('change',answerChanged);
 const typeNames={bizTrait:'业务机会',techTrait:'模型与技术',dataTrait:'数据验证',peopleTrait:'访谈与沟通',structureTrait:'计划与标准',exploreTrait:'快速探索',growthTrait:'增长与营收',foundationTrait:'可靠性与成本'};
 const quickTest={
  app:'请一位同学演示一次繁琐的日常操作，只把最麻烦的一步做成 AI 原型。',
@@ -3392,7 +3800,15 @@ const quickTest={
  growth:'选一个 AI 工具，记录从首次打开到导出成果需要几步，提出一个能验证的改法。',
  ops:'找三位新手试用一个 AI 工具，根据他们最常问的问题写一页入门指南。'
 };
-function renderResults(r){
+function renderResults(r,record,archived=false){
+ displayedId=record.id;
+ r.planSelection=record.planSelection;
+ $('editAnswer').hidden=archived;$('leaveReport').hidden=!archived;
+ $('startOver').textContent=localReports.draft?'继续测评':'重新测评';
+ const note=$('reportNote');
+ note.hidden=!archived&&localReports.persistent;
+ note.textContent=(archived?'历史报告 · '+formatDate(record.at)+(localReports.draft?'　已保留当前答题进度。':''):'')+
+   (localReports.persistent?'':' 本机存储不可用，刷新后可能丢失报告，请先保存海报。');
  const p=r.persona, w=workstyle[p.code], best=r.ranked[0], tied=r.leaders.length>1, bg=r.background;
  const close=!tied&&best.score-r.ranked[1].score<=4;
  const title=r.ambiguous?'方向待探索':tied?'有 '+r.leaders.length+' 个方向并列':best.name;
@@ -3401,26 +3817,43 @@ function renderResults(r){
     (reasons.length?'你在'+reasons.map(x=>'「'+x[0]+'」').join('和')+'上的自评较高。':'这次的工作偏好与这个方向相对接近。')+best.summary;
  if(close)desc+=' 备选「'+r.ranked[1].name+'」相差 '+(best.score-r.ranked[1].score)+' 分，两个方向都值得试试。';
  const focus=r.ambiguous?[]:tied?r.leaders:close?r.ranked.slice(0,2):[best];
- const actions=focus.map(a=>'<p class="trial"><b>'+a.short+'</b>'+quickTest[a.id]+'</p>').join('');
+ const industry=detectIndustry(r.selfChoice);
+ const actions=focus.map(a=>{
+   const preview=industry.id!=='general'&&planPreview(a.id,r.selfChoice);
+   return '<p class="trial"><b>'+a.short+(preview?' · '+escapeHtml(preview.project):'')+'</b>'+ (preview?escapeHtml(preview.first):quickTest[a.id])+'</p>';
+ }).join('');
  const axisLabels=['对外协作 / 独立研究','发现可能 / 关注细节','分析推理 / 关注感受','规划执行 / 灵活探索'];
  const styleStory=w?'<div class="story"><div><b>隐藏天赋</b>'+w.gift+'。</div><div><b>盲点提醒</b>'+w.blind+'</div><div><b>互补搭档 · <button class="text-btn" data-code="'+w.partner+'">'+w.partner+' '+personas[w.partner].title+'</button></b>'+w.why+'</div></div>':
  '<div class="alt-types"><b>可对照的工作风格</b>'+p.variants.map(c=>'<button data-code="'+c+'">'+c+' '+personas[c].title+'</button>').join('')+'</div>';
  const axes=p.axes.map(({pair,amount},i)=>'<div class="axis"><span>'+axisLabels[i]+'</span><b>'+ (amount===0?'两端持平':pair[amount>0?0:1]+(Math.abs(amount)<8?' · 轻微倾向':' · 相对偏好'))+'</b></div>').join('');
- const html='<div class="summary" style="'+themed(p.code)+'"><div class="result-art">'+(w?portrait(p.code):'<div class="multi">'+p.variants.slice(0,4).map(c=>portrait(c)).join('')+'</div>')+'</div><div class="style-copy"><p class="eyebrow">我的职场人格</p><h2>'+p.title+' <strong>'+p.code+'</strong></h2><p>'+p.description+'</p><div class="buttons"><button id="openPoster" type="button" class="primary">生成人格海报</button><a class="secondary" href="#plan">查看四周计划 ↓</a></div></div></div>'+
- '<section class="panel">'+styleStory+'<details><summary>查看工作风格解析</summary>'+(w?'<p>'+p.profile+'</p>':'')+axes+'<p class="small">字母来自本次自评中的相对偏好，X 表示两端持平。这是一套自定义职场探索题。</p></details></section>'+
+ const headline=r.ambiguous?'方向待探索':tied?r.leaders.map(a=>a.short).join('、')+' 并列':best.name;
+ const artwork=w?portrait(p.code):'<div class="multi">'+p.variants.slice(0,4).map(c=>portrait(c)).join('')+'</div>';
+ const html='<div class="summary" style="'+themed(p.code)+'">'+
+ '<div class="result-art">'+artwork+'</div><div class="style-copy"><p class="eyebrow">我的职场人格</p><h2><strong>'+p.code+'</strong> '+p.title+'</h2></div>'+
+ '<div class="role-card"><div class="job-title"><span>'+(r.ambiguous?'六类岗位得分相同':tied?'并列推荐方向':'推荐岗位')+'</span><h2 id="roleHeadline">'+headline+'</h2></div>'+
+ '<div class="score-pair"><div><span>岗位匹配度</span><strong id="matchValue">'+best.score+'<small> 分</small></strong></div>'+
+ '<div><span>求职准备度</span><strong id="readyValue">'+bg.score+'<small> 分</small></strong></div></div></div>'+
+ '<div class="buttons"><button class="primary" id="goPlan" type="button">查看四周计划 <span aria-hidden="true">↓</span></button><button id="openPoster" type="button" class="secondary">保存人格海报</button></div></div>'+
+ '<section class="panel"><p class="persona-lead">'+p.description+'</p>'+styleStory+'<details><summary>查看工作风格解析</summary>'+(w?'<p>'+p.profile+'</p>':'')+axes+'<p class="small">字母来自本次自评中的相对偏好，X 表示两端持平。这是一套自定义职场探索题。</p></details></section>'+
  '<div class="split"><section class="panel"><p class="eyebrow">'+(tied?'探索建议':'推荐方向 · '+best.score+' 分')+'</p><h2>'+title+'</h2><p>'+desc+'</p>'+actions+
  '<div class="tags">'+[...new Set(focus.flatMap(x=>x.keywords.slice(0,3)))].slice(0,6).map(k=>'<span>'+k+'</span>').join('')+'</div></section>'+
  '<section class="panel"><h2>六类岗位匹配分</h2><div class="ranking">'+r.ranked.map(role=>'<div class="'+(role.score===best.score?'lead':'')+'"><span>'+role.name+'</span><i><i style="width:'+role.score+'%"></i></i><b>'+role.score+'</b></div>').join('')+'</div></section></div>'+
  '<div class="split"><section class="panel"><h2>五维能力自评</h2><div id="radarChart"></div></section>'+
  '<section class="panel"><p class="eyebrow">求职准备度 · '+bg.score+' 分</p><h2>'+bg.subtitle+'</h2><p>'+bg.advice+'</p><p class="trial"><b>建议先做</b>'+bg.step+'</p><p class="small">背景与实践 '+bg.baseScore+' 分 × 75% ＋ 材料准备 '+bg.preparationScore+' 分 × 25%</p></section></div>'+
- '<section class="panel"><h2>看看你自己的选择</h2><p class="my-choice">'+escapeHtml(r.selfChoice)+'</p><p>'+compareChoice(r)+'</p><details><summary>分数是怎么算的？</summary><p>前 16 题按 1 至 5 档转换为 0 至 100 分，加权得到五维自评。第 17 至 24 题衡量工作取舍。每个岗位对这两部分采用不同权重，结果取整，同分并列。</p><p>第 25 至 32 题只计算求职准备度。学历、学校、专业各占 5%，工作或实习经验占 10%，相关性占 20%，公司或项目平台占 5%，作品与求职材料各占 25%。同档全职和实习经历等权，只计一次。最后一题仅用于对照。</p><p>分数仅反映自评和现有材料的完整度，未经过招聘结果校准，不代表录用概率。</p></details></section>';
+ '<section class="panel"><h2>看看你自己的选择</h2><p class="my-choice">'+escapeHtml(r.selfChoice)+'</p><p>'+compareChoice(r)+'</p><details><summary>分数是怎么算的？</summary><p>前 16 题按 1 至 5 档转换为 0 至 100 分，加权得到五维自评。第 17 至 24 题衡量工作取舍。每个岗位对这两部分采用不同权重，结果取整，同分并列。</p><p>第 25 至 32 题只计算求职准备度。学历、学校、专业各占 5%，工作或实习经验占 10%，相关性占 20%，公司或项目平台占 5%，作品与求职材料各占 25%。同档全职和实习经历等权，只计一次。最后一题用于对照和推荐项目场景，不影响分数。</p><p>分数仅反映自评和现有材料的完整度，未经过招聘结果校准，不代表录用概率。</p></details></section>';
  $('report').innerHTML=html;results.hidden=false;
  renderRadar(r.dims);renderPlan(r);
  $('openPoster').onclick=()=>openPoster(r);$('posterAgain').onclick=()=>openPoster(r);
- results.focus({preventScroll:true});moveTo(results);
+ $('goPlan').onclick=()=>{ $('plan').setAttribute('tabindex','-1');$('plan').focus({preventScroll:true});moveTo($('plan')) };
+ results.focus({preventScroll:true});results.scrollIntoView({behavior:'instant',block:'start'});
 }
 function compareChoice(r){
  const text=r.selfChoice.toLowerCase().replace(/\s/g,'');
+ const industry=detectIndustry(text);
+ if(industry.id!=='general'){
+   const preview=planPreview(r.reportingRole.id,text);
+   return '从你的回答里识别到「'+industry.name+'」。'+(preview?'推荐项目是「'+escapeHtml(preview.project)+'」。':'先选一个岗位，看看你在这个行业能做什么项目。')+'下方的四周计划可以随时切换场景。';
+ }
  if(r.ambiguous||text==='还没想好')return '从下方选一个你感兴趣的方向。做完第一周任务，再判断自己是否愿意继续投入。';
  const found=r.ranked.find(x=>[x.name,x.short,...x.keywords].some(k=>text.includes(k.toLowerCase().replace(/\s/g,''))));
  if(found)return r.leaders.includes(found)?'你写下的方向与推荐有交集。可以先试试「'+found.short+'」的第一周任务。':'也可以探索「'+found.short+'」。把它和推荐方向的第一周任务各做一次，比较自己更喜欢哪种工作。';
@@ -3435,51 +3868,161 @@ form.addEventListener('submit',event=>{
    const first=$('box-'+result.missing[0].id);
    first.querySelector('input,textarea').focus({preventScroll:true});moveTo(first,'center');return;
  }
- alertBox.textContent='';lastResult=result;
- renderResults(result);
+ alertBox.textContent='';
+ const record=localReports.complete(getAnswers());
+ updateSaveStatus();
+ history.replaceState(null,'','#results');
+ renderResults(result,record);
  submitCompletion(result);
 });
+$('plan').addEventListener('planchange',event=>{
+ if(displayedId)localReports.updatePlan(displayedId,event.detail);
+});
+function updateSaveStatus(){
+ const save=$('saveNote');
+ const message=!localReports.persistent?'存储不可用，请勿刷新':localReports.draft?'进度已存本机':localReports.active?'报告已存本机':'进度自动存本机';
+ if(save.textContent!==message)save.textContent=message;
+}
+function hideReport(){
+ results.hidden=true;displayedId=null;
+ $('report').replaceChildren();$('plan').replaceChildren();
+ $('posterAgain').onclick=null;
+}
+function loadForm(answers){
+ mountQuestions();
+ form.reset();
+ if(answers)for(const q of questions){
+   if(answers[q.id]!=null)form.elements.namedItem(q.id).value=answers[q.id];
+ }
+ alertBox.textContent='';
+ document.querySelectorAll('.marked').forEach(x=>x.classList.remove('marked'));
+ updateProgress();updateSaveStatus();
+}
+function navigate(hash){
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ displayPage();
+}
+function startOver(){
+ if(localReports.draft&&!confirm('清空当前草稿并重新测评？历史报告和行动计划的勾选进度都会保留。'))return;
+ localReports.save(null);
+ navigate('#assessment');
+}
+$('newAssessment').onclick=startOver;
+$('startOver').onclick=()=>localReports.draft?navigate('#assessment'):startOver();
 $('resetBtn').onclick=()=>{
- if(questions.some(q=>hasAnswer(getAnswers()[q.id]))&&!confirm('清空本次答案并重新选择？已勾选的行动计划会保留。'))return;
- form.reset();alertBox.textContent='';document.querySelectorAll('.marked').forEach(x=>x.classList.remove('marked'));
- updateProgress();moveTo($('assessment'));
+ if(Object.values(getAnswers()).some(hasAnswer)&&!confirm('清空本次答案并重新选择？历史报告和行动计划的勾选进度都会保留。'))return;
+ localReports.save(null);
+ history.replaceState(null,'','#assessment');
+ displayPage();
 };
-$('editAnswer').onclick=()=>moveTo($('assessment'));
-// Keep the same answer controls when a visitor returns from the gallery or home page.
+$('editAnswer').onclick=()=>navigate('#assessment');
+const formatDate=ts=>new Date(ts).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const historyDialog=$('historyDialog');
+function populateHistory(){
+ const records=localReports.list;
+ $('historyNotice').textContent=localReports.persistent?'此浏览器最多保存最近 10 份不同的报告和答卷。使用共用设备时，请及时删除本机记录。':'浏览器存储不可用，当前记录仅在本页有效。';
+ $('savedDraft').hidden=!localReports.draft;
+ $('resumeDraft').textContent='继续测评 · 已答 '+localReports.count+' / 33 题';
+ $('historyList').innerHTML=records.map(record=>{
+   const r=calculate(record.answers),p=r.persona;
+   const role=r.leaders.length===1?r.reportingRole.name:r.ambiguous?'方向待探索':r.leaders.map(a=>a.short).join('、')+' 并列';
+   const date=formatDate(record.at);
+   return '<div class="history-row" style="'+themed(p.code)+'"><button data-report-id="'+record.id+'" class="history-open">'+
+    '<span class="history-thumb">'+(personas[p.code]?portrait(p.code):p.code)+'</span><span><span class="history-date">'+date+'</span>'+
+    '<strong>'+p.code+' · '+p.title+'</strong><span class="history-role">'+role+'</span>'+
+    '<span class="history-scores">匹配度 '+r.reportingRole.score+' 分　准备度 '+r.background.score+' 分</span></span></button>'+
+    '<div class="history-actions"><button class="history-view" data-view="'+record.id+'">查看报告</button>'+
+    '<button data-delete-id="'+record.id+'" aria-label="删除 '+date+' 的报告">删除</button></div></div>';
+ }).join('')||'<p class="no-reports">还没有历史报告<br><span>完成测评后，可以在这里回看结果和四周计划。</span></p>';
+ $('clearHistory').hidden=!records.length;
+ $('exitHistory').textContent=localReports.draft?'继续测评':localReports.active?'查看本次报告':'开始测评';
+}
+function openHistory(){
+ localReports.refresh();populateHistory();historyDialog.showModal();historyDialog.scrollTop=0;
+}
+$('historyBtn').onclick=$('reportHistory').onclick=openHistory;
+function exitHistory(){
+ historyDialog.close();
+ navigate(localReports.active?'#results':'#assessment');
+}
+$('exitHistory').onclick=$('resumeDraft').onclick=exitHistory;
+function removeReport(id){
+ if(!confirm((id?'删除这份本机报告及答卷？':'清空全部本机历史报告及答卷？')+'后台统计和行动计划进度会保留。本机仍会保留最近一次上报的答案用于去重。'))return;
+ const active=localReports.active?.id;
+ localReports.remove(id);
+ if((displayedId&&!localReports.get(displayedId))||
+   (!$('assessment').hidden&&active&&!localReports.active))navigate('#top');
+ else if(!$('landing').hidden)updateLaunch();
+ populateHistory();
+}
+$('historyList').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ const id=button.dataset.reportId||button.dataset.view;
+ if(id){historyDialog.close();navigate('#history-'+id)}
+ else if(button.dataset.deleteId)removeReport(button.dataset.deleteId);
+});
+$('clearHistory').onclick=()=>removeReport(null);
+$('discardDraft').onclick=()=>{
+ if(!confirm('删除当前本机草稿？未提交的答案将无法恢复。'))return;
+ localReports.save(null);
+ if(!$('assessment').hidden)navigate('#top');
+ else if(!$('landing').hidden)updateLaunch();
+ else if(displayedId)displayPage();
+ populateHistory();
+};
+function updateLaunch(){
+ const active=localReports.active, count=localReports.count;
+ $('start').firstChild.nodeValue=active?'查看报告':count?'继续测评':'开始测评';
+ $('start').href=active?'#results':'#assessment';
+ $('launchHint').textContent=active?'':count?'已答 '+count+' / 33 题':'33 题 · 免费 · 无需登录';
+ $('launchHint').hidden=!!active;
+ $('newAssessment').hidden=!active;
+}
 function displayPage(){
- const active=['#assessment','#plan','#results'].includes(location.hash);
- const entering=$('assessment').hidden;
- $('landing').hidden=active;
- $('assessment').hidden=!active;
- results.hidden=!active||!lastResult;
- if(!active){
-   const answered=questionList.children.length&&Object.values(getAnswers()).some(hasAnswer);
-   $('start').firstChild.nodeValue=lastResult?'查看报告':answered?'继续测评':'开始测评';
-   if(!entering){window.scrollTo({top:0,behavior:'instant'});$('start').focus({preventScroll:true});}
+ localReports.refresh();
+ const hash=location.hash;
+ const archived=hash.startsWith('#history-');
+ const record=archived?localReports.get(hash.slice(9)):localReports.active;
+ const showQuiz=['#assessment','#results','#plan'].includes(hash);
+ const home=!showQuiz&&!(archived&&record);
+ const wasHome=!$('landing').hidden;
+ $('landing').hidden=!home;
+ $('assessment').hidden=!showQuiz;
+ hideReport();
+ if(home){
+   updateLaunch();
+   if(questionList.children.length){form.reset();alertBox.textContent=''}
+   if(!wasHome||archived){
+     window.scrollTo({top:0,behavior:'instant'});$('start').focus({preventScroll:true});
+   }
    return;
  }
- if(entering){
-   mountQuestions();
-   if(!lastResult)updateProgress();
-   if(lastResult){
-     const target=location.hash==='#plan'?$('plan'):results;
-     target.scrollIntoView({behavior:'instant',block:'start'});
-     results.focus({preventScroll:true});
+ if(showQuiz)loadForm(localReports.draft||record?.answers);
+ if(record&&hash!=='#assessment'){
+   renderResults(calculate(record.answers),record,archived);
+   if(hash==='#plan')$('plan').scrollIntoView({behavior:'instant',block:'start'});
+ }else{
+   const answers=getAnswers();
+   const next=questions.find(q=>!hasAnswer(answers[q.id]));
+   if(localReports.draft){
+     const target=next?$('box-'+next.id):$('submit');
+     target.scrollIntoView({behavior:'instant',block:'center'});
+     (next?target.querySelector('input,textarea'):target).focus({preventScroll:true});
    }else{
-     const answers=getAnswers();
-     const next=questions.find(q=>!hasAnswer(answers[q.id]));
-     if(Object.values(answers).some(hasAnswer)){
-       const target=next?$('box-'+next.id):$('submit');
-       target.scrollIntoView({behavior:'instant',block:'center'});
-       (next?target.querySelector('input,textarea'):target).focus({preventScroll:true});
-     }else{
-       window.scrollTo({top:0,behavior:'instant'});
-       $('quizTitle').focus({preventScroll:true});
-     }
+     window.scrollTo({top:0,behavior:'instant'});
+     $('quizTitle').focus({preventScroll:true});
    }
-   syncStep();
  }
+ if(showQuiz)syncStep();
 }
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(link&&!event.defaultPrevented&&!event.ctrlKey&&!event.shiftKey&&!event.metaKey&&!event.altKey){
+   event.preventDefault();navigate(link.hash);
+ }
+});
 window.addEventListener('hashchange',displayPage);
 displayPage();
 </script>
