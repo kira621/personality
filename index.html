@@ -718,6 +718,72 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 
 .ed-actions .text-btn{display:inline-flex;align-items:center}
 .edition .primary:focus-visible{outline:3px solid var(--ed);outline-offset:4px}
+#landing .editions{margin-bottom:0}
+.participation{display:flex;align-items:center;justify-content:center;font-size:14px;color:#555f7c;margin:18px auto 28px;line-height:1.6}
+.participation span{display:flex;color:#6d64c6;margin-right:7px}
+.participation strong{margin:0 .25em;color:#4436b5;font-weight:750}
+@media(max-width:710px){.participation{font-size:13px;margin:12px auto 20px}}
+.summary .result-art:has(.axis-grid){align-self:center;background:transparent;margin:0 auto;width:100%}
+.summary .axis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;max-width:210px;margin:auto}
+.axis-grid>div{display:grid;place-items:center;color:var(--ink);background:var(--light);border:2px solid #fffe;border-radius:20%;font:750 clamp(17px,2.3vw,26px)/1 Arial,sans-serif;aspect-ratio:1}
+.balance-note{font-size:14px;margin-top:6px}
+.style-copy .duo-names{display:grid;gap:6px;font-size:clamp(19px,2vw,26px);letter-spacing:0}
+.duo-names b{color:var(--accent);font:750 1em/1.2 Arial,sans-serif;display:inline-block;min-width:2.7em}
+.summary .multi.duo{gap:0}
+.summary .duo img{width:111%;max-width:none;justify-self:center}
+.panel.reasons h2{font-size:21px;line-height:1.4;letter-spacing:-.02em}
+.panel.reasons .reason{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:16px;margin-top:19px;font-size:15px;line-height:1.6;color:#23294c}
+.panel.reasons .reason+.reason{border-top:1px solid var(--line);padding-top:18px}
+.reason>span{color:var(--accent);background:var(--light);font-size:13px;font-weight:650;padding:3px 9px;border-radius:7px;white-space:nowrap;text-align:center;min-width:5.15em}
+.panel.reasons .reason p{font-size:14px;margin:4px 0 0;line-height:1.7;text-wrap:pretty}
+.panel.reasons .reason-note,.panel.reasons p.small{font-size:14px!important;line-height:1.65;color:#58617c}
+@media(max-width:680px){
+ .summary .axis-grid{gap:4px;width:90%;max-width:140px;margin:4px auto 12px}
+ .axis-grid>div{font-size:clamp(13px,3.6vw,17px);border-width:1px}
+ .style-copy .duo-names{font-size:clamp(14px,4.1vw,19px);gap:4px}
+ .summary .multi.duo{margin-inline:-4px}
+ .balance-note{font-size:13px;margin-top:4px}
+ .panel.reasons .reason{gap:9px;font-size:14px;margin-top:15px}
+ .panel.reasons .reason+.reason{padding-top:15px}
+ .reason>span{font-size:12px;min-width:4.2em;padding:3px 5px}
+ .panel.reasons h2{font-size:19px}
+ .panel.reasons .reason p{font-size:13px;margin-top:5px}
+}
+@media(max-width:365px){
+ .style-copy .duo-names{font-size:13px}
+ .panel.reasons .reason{display:flex;flex-direction:column;gap:7px}
+ .pm-info details .axis,.panel details .axis{gap:5px;flex-wrap:wrap}
+}
+#tieDialog{width:min(730px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;padding:0;overflow:auto;--tie-pad:24px}
+#tieDialog[open]{display:flex;flex-direction:column}
+#tieDialog .tie-head,#tieDialog .tie-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px var(--tie-pad) 10px}
+#tieDialog .close{flex-shrink:0}
+#tieDialog .tie-body{padding:0 var(--tie-pad) 20px;overflow:auto;overscroll-behavior:contain;scroll-padding:12px}
+#tieNote{font-size:14px;color:var(--muted);line-height:1.7;text-wrap:pretty}
+#tieDialog fieldset{min-inline-size:0;border:0;padding:0;margin-top:20px}
+#tieDialog legend{font-size:16px;line-height:1.55;font-weight:650;padding:0 0 10px 34px;position:relative}
+#tieDialog legend b{position:absolute;left:0;top:0;display:grid;place-items:center;width:25px;height:25px;color:var(--accent);background:var(--light);border-radius:8px;font:700 14px Arial,sans-serif}
+#tieDialog .tie-options{display:grid;grid-template-columns:1fr 1fr max-content;gap:8px}
+#tieDialog label{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;min-height:46px;color:#424a65;padding:9px 11px;cursor:pointer;border:1px solid #dfe1ee;border-radius:11px;touch-action:manipulation;text-wrap:pretty}
+#tieDialog input{margin:0;flex-shrink:0;width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#tieDialog label:has(:checked){border-color:var(--accent);color:var(--accent);background:var(--light);font-weight:650}
+#tieDialog label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+@media(hover:hover){#tieDialog label:hover{border-color:var(--accent)}}
+#tieDialog .tie-actions{padding-block:14px;border-top:1px solid var(--line)}
+#tieSkip{min-height:44px}
+#tieFinish:disabled{cursor:default;background:#edf0f7;color:#656d84;box-shadow:none;transform:none}
+@media(max-width:670px){
+  #tieDialog{--tie-pad:16px;border-radius:18px}
+  #tieDialog .tie-head{padding-block:12px 6px}
+  #tieDialog .tie-options{grid-template-columns:1fr;gap:6px}
+  #tieDialog fieldset{margin-top:16px}
+  #tieDialog legend{font-size:15px;padding-left:30px}
+  #tieDialog legend b{width:23px;height:23px}
+  #tieDialog .tie-actions{padding-block:10px}
+  #tieDialog label{min-height:44px}
+  #tieNote{font-size:13px}
+}
+@media(max-height:430px){#tieDialog .tie-head,#tieDialog .tie-actions{padding-block:6px}}
 </style>
 </head>
 <body>
@@ -748,6 +814,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 </div>
 </section>
 </div>
+<p class="participation"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 4a3.5 3.5 0 0 1 0 6.7M18 14.5c2.4.9 4 2.4 4 4.5v1"/></svg></span>已有<strong>上千人</strong>参与测评</p>
 <section id="profiles" aria-labelledby="profilesTitle">
 <div class="profiles-head"><h2 id="profilesTitle">典型职场人格</h2>
 <button type="button" class="text-btn" id="allProfiles" aria-haspopup="dialog">查看全部 16 种 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
@@ -761,7 +828,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 <div id="questionList"></div>
 <div class="finish"><p id="alertBox" role="alert"></p>
 <div class="buttons"><button class="secondary" type="button" id="resetBtn">重新选择</button><button type="submit" class="primary" id="submit">生成我的报告 <span aria-hidden="true">→</span></button></div>
-<p class="small">生成报告时，本站会记录答卷、测评结果和访客标识，用于统计分析。请勿填写姓名、联系方式或公司机密。</p></div>
+<p class="small">偏好持平时可自愿补答。生成报告时，本站会记录原答卷、测评结果和访客标识，用于统计分析。请勿填写姓名、联系方式或公司机密。</p></div>
 </form>
 </section>
 <section id="results" hidden tabindex="-1" aria-label="测评报告">
@@ -805,12 +872,15 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
       execution: "green"
     };
 
+    let temporaryVisitorId;
+    const completedThisPage = new Set();
     function getVisitorId() {
       const key = "workplace_personality_visitor_id";
-      let visitorId = safeStorageGet(key);
+      let visitorId = safeStorageGet(key) || temporaryVisitorId;
       if (!visitorId) {
         const randomPart = window.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
         visitorId = `visitor-${randomPart}`;
+        temporaryVisitorId = visitorId;
         safeStorageSet(key, visitorId);
       }
       return visitorId;
@@ -865,8 +935,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
       return String(value || "").trim() ? "已填写" : "未填写";
     }
 
-    function buildAnswerRecords() {
-      const answers = getAnswers();
+    function buildAnswerRecords(answers) {
       return questions.map((question, index) => {
         const rawValue = answers[question.id];
         const value = typeof rawValue === "string" ? rawValue.trim() : String(rawValue || "");
@@ -886,9 +955,9 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
       });
     }
 
-    function buildCompletionPayload(result) {
+    function buildCompletionPayload(result, sheet = getAnswers()) {
       const best = result.reportingRole || result.ranked[0] || {};
-      const answers = buildAnswerRecords();
+      const answers = buildAnswerRecords(sheet);
       const signatureSource = answers.map(answer => ({
         id: answer.id,
         value: answer.value,
@@ -934,10 +1003,10 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
       };
     }
 
-    async function submitCompletion(result) {
+    async function submitCompletion(result, sheet) {
       if (!COMPLETION_ENDPOINT) return;
-      const payload = buildCompletionPayload(result);
-      if (safeStorageGet(LAST_COMPLETION_KEY) === payload.answerSignature || pendingCompletionSignature === payload.answerSignature) {
+      const payload = buildCompletionPayload(result, sheet);
+      if (completedThisPage.has(payload.answerSignature) || safeStorageGet(LAST_COMPLETION_KEY) === payload.answerSignature || pendingCompletionSignature === payload.answerSignature) {
         return;
       }
 
@@ -954,6 +1023,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
           keepalive: true
         });
         if (response.ok) {
+          completedThisPage.add(payload.answerSignature);
           safeStorageSet(LAST_COMPLETION_KEY, payload.answerSignature);
         }
       } catch {
@@ -1716,7 +1786,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
       const code=axes.map(({pair,amount})=>amount===0?'X':pair[amount>0?0:1]).join('');
       const variants=Object.keys(personas).filter(c=>[...code].every((ch,i)=> ch==='X'||c[i]===ch));
       return {code,axes,variants,...(personas[code] || {title:'多面探索者',subtitle:'用不同的工作方式试出自己的方向',
-        description:'有些选择在两端同样突出。X 代表这次没有明显偏向，你可以对照几种工作风格，再用一个小项目验证。'})};
+        description:'可以对照几种工作风格，再用一个小项目验证。'})};
     }
 
     function buildBackground(records, prep) {
@@ -2477,13 +2547,25 @@ const workstyle = {
       }
       art.onload = () => finish(art);
       art.onerror = () => finish(null);
-      art.src = portraitUrl(code);
+      try { art.src = portraitUrl(code); } catch { finish(null); }
     });
   }
 
-  async function paintCard({code, title, line, direction}) {
+  function posterStyle(raw) {
+    const pattern = typeof raw === 'string' && /^[EIX][NSX][TFX][JPX]$/.test(raw) ? raw : 'XXXX';
+    const variants = codes.filter(c => [...pattern].every((ch, i) => ch === 'X' || ch === c[i]));
+    const code = variants.length === 1 ? pattern : '';
+    const pair = variants.length === 2 ? variants : [];
+    const title = code ? personas[code].title : pair.length ? '兼具两种风格' : '偏好较均衡';
+    const axes = ['EI', 'NS', 'TF', 'JP'].map((axis, i) => pattern[i] === 'X' ? axis.split('').join(' / ') : pattern[i]);
+    const names = code || (pair.length ? pair.map(c => c + ' ' + personas[c].title) : axes).join('，');
+    return {code, pair, axes, title, names};
+  }
+
+  async function paintCard({code, pair, axes, title, line, direction, ambiguous}) {
     const theme = code ? personaTheme(code) : neutral;
-    const art = await loadArt(code);
+    const images = await Promise.all((code ? [code] : pair).map(loadArt));
+    const art = images[0];
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1440;
@@ -2522,6 +2604,59 @@ const workstyle = {
       g.fill();
     }
 
+    function box(x,y,w,h,r,fill) {
+      g.beginPath();
+      g.moveTo(x+r,y);
+      g.arcTo(x+w,y,x+w,y+h,r);
+      g.arcTo(x+w,y+h,x,y+h,r);
+      g.arcTo(x,y+h,x,y,r);
+      g.arcTo(x,y,x+w,y,r);
+      g.closePath();
+      g.fillStyle=fill;
+      g.fill();
+    }
+
+    // A single tied axis has two matching portraits. More ties call for a map of all four preferences.
+    function drawStyles(top, height) {
+      if (pair.length) {
+        pair.forEach((variant, i) => {
+          const x = 297 + i * 486;
+          const tint = personaTheme(variant);
+          const image = images[i];
+          const base = top + height - 90;
+          const side = Math.min(442, height - 125);
+          box(x - 230, top, 460, height, 36, '#fff');
+          ellipse(x, base - side * .49, side * .48, side * .48, 0, tint.light);
+          if (image) {
+            g.save();
+            g.globalCompositeOperation = 'multiply';
+            g.imageSmoothingQuality = 'high';
+            const scale = Math.min(side / image.width, side / image.height);
+            g.drawImage(image, x - image.width * scale / 2, base - image.height * scale,
+                        image.width * scale, image.height * scale);
+            g.restore();
+          } else {
+            sparkle(x, base - side / 2, 128, tint.accent);
+          }
+          box(x - 210, base, 420, 5, 2, tint.accent);
+          label(variant + '  ' + personas[variant].title, x, base + 45, 45, 900, tint.ink, 410, 'center');
+        });
+        sparkle(540, top + height * .46, 50, '#ed9d22');
+        return;
+      }
+      const labels = ['交流方式', '接收信息', '判断依据', '做事节奏'];
+      const tile = (height - 24) / 2;
+      axes.forEach((axis, i) => {
+        const x = 297 + i % 2 * 486, y = top + Math.floor(i / 2) * (tile + 24);
+        const tint = personaTheme(codes[i * 4]);
+        box(x - 230, y, 460, tile, 36, '#fff');
+        box(x - 126, y + tile * .24 - 32, 252, 64, 32, tint.light);
+        label(labels[i], x, y + tile * .24, 36, 700, tint.ink, 222, 'center');
+        label(axis, x, y + tile * .67, 96, 900, tint.accent, 360, 'center');
+      });
+      sparkle(540, top + height / 2, 55, '#ed9d22');
+    }
+
     g.fillStyle = '#fff';
     g.fillRect(0, 0, 1080, 1440);
     g.fillStyle = light;
@@ -2538,44 +2673,48 @@ const workstyle = {
     g.fill();
     label('AI 职场人格', 142, 80, 43, 800, ink, 460);
     const serial = String(codes.indexOf(code) + 1).padStart(2, '0');
-    label(code ? 'No. ' + serial + '  /  16' : 'OPEN  EDITION', 1012, 80, 36, 700, ink, 344, 'right');
-    g.save();
-    g.beginPath();
-    g.rect(0, 130, 1080, 668);
-    g.clip();
-    for (let i = 0; i < 5; i++) {
-      for (let j = 0; j < 6; j++) {
-        g.globalAlpha = .35;
-        ellipse(75 + i * 27, 607 + j * 27, 3, 3, 0, accent);
-        ellipse(889 + i * 27, 170 + j * 27, 3, 3, 0, accent);
-      }
-    }
-    g.globalAlpha = .48;
-    ellipse(540, 531, 490, 188, -.41, accent, 3);
-    g.globalAlpha = 1;
-    ellipse(540, 538, 396, 396, 0, '#fff');
-    if (art) {
-      g.globalCompositeOperation = 'multiply';
-      g.imageSmoothingQuality = 'high';
-      const scale = Math.min(668 / art.width, 668 / art.height);
-      const w = art.width * scale;
-      const h = art.height * scale;
-      g.drawImage(art, (1080 - w) / 2, 798 - h, w, h);
-      g.globalCompositeOperation = 'source-over';
+    label(code ? 'No. ' + serial + '  /  16' : '工作风格', 1012, 80, 36, 700, ink, 344, 'right');
+    if (!code) {
+      drawStyles(166, 582);
     } else {
-      // A complete alternate cover when the illustration is unavailable or the result is open.
-      for (let i = 0; i < 6; i++) {
-        const angle = i * Math.PI / 3;
-        ellipse(540 + Math.cos(angle) * 124, 488 + Math.sin(angle) * 124, 156, 89, angle, accent);
+      g.save();
+      g.beginPath();
+      g.rect(0, 130, 1080, 668);
+      g.clip();
+      for (let i = 0; i < 5; i++) {
+        for (let j = 0; j < 6; j++) {
+          g.globalAlpha = .35;
+          ellipse(75 + i * 27, 607 + j * 27, 3, 3, 0, accent);
+          ellipse(889 + i * 27, 170 + j * 27, 3, 3, 0, accent);
+        }
       }
-      ellipse(540, 488, 145, 145, 0, ink);
-      sparkle(540, 488, 118, '#fff');
+      g.globalAlpha = .48;
+      ellipse(540, 531, 490, 188, -.41, accent, 3);
+      g.globalAlpha = 1;
+      ellipse(540, 538, 396, 396, 0, '#fff');
+      if (art) {
+        g.globalCompositeOperation = 'multiply';
+        g.imageSmoothingQuality = 'high';
+        const scale = Math.min(668 / art.width, 668 / art.height);
+        const w = art.width * scale;
+        const h = art.height * scale;
+        g.drawImage(art, (1080 - w) / 2, 798 - h, w, h);
+        g.globalCompositeOperation = 'source-over';
+      } else {
+        // A complete alternate cover when the illustration is unavailable.
+        for (let i = 0; i < 6; i++) {
+          const angle = i * Math.PI / 3;
+          ellipse(540 + Math.cos(angle) * 124, 488 + Math.sin(angle) * 124, 156, 89, angle, accent);
+        }
+        ellipse(540, 488, 145, 145, 0, ink);
+        sparkle(540, 488, 118, '#fff');
+      }
+      sparkle(168, 281, 63, accent);
+      sparkle(223, 213, 22, ink);
+      sparkle(900, 644, 65, ink);
+      sparkle(961, 578, 27, accent);
+      g.restore();
     }
-    sparkle(168, 281, 63, accent);
-    sparkle(223, 213, 22, ink);
-    sparkle(900, 644, 65, ink);
-    sparkle(961, 578, 27, accent);
-    g.restore();
 
     label(title, 64, 925, 102, 900, navy, code ? 572 : 940);
     if (code) label(code, 1010, 930, 130, 900, ink, 342, 'right');
@@ -2585,7 +2724,7 @@ const workstyle = {
 
     g.fillStyle = navy;
     g.fillRect(0, 1130, 1080, 310);
-    label(code ? '值得探索的方向' : '我的下一步', 70, 1206, 36, 600, '#bfc7f7', 641);
+    label(ambiguous ? '我的下一步' : '值得探索的方向', 70, 1206, 36, 600, '#bfc7f7', 641);
     label(direction, 68, 1290, 55, 800, '#fff', 668);
     label('扫码测测你的 AI 职场人格  →', 70, 1378, 34, 500, '#dbe1ff', 658);
     const qr = drawQrCanvas(ASSESSMENT_URL);
@@ -2601,10 +2740,16 @@ const workstyle = {
   const shareIcon = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M8 11H4v10h16V11h-4"/></svg>';
 
   window.openPoster = async function openPoster(result) {
-    const code = !result.ambiguous && codes.includes(result.persona.code) ? result.persona.code : '';
-    const title = code ? result.persona.title : '多面探索者';
-    const line = code ? result.persona.subtitle : '不急着定义自己，先从体验出发';
-    const direction = code ? (result.leaders?.length > 1 ? "多个方向并列，先做项目探索" : result.ranked[0].name) : '用小项目试试不同岗位';
+    const {code, title, pair, axes, names} = posterStyle(result.persona.code);
+    const line = code ? (personas[code].subtitle || result.persona.subtitle || personas[code].description)
+      : pair.length ? [
+          '我喜欢独自琢磨，也喜欢和人讨论',
+          '我关注眼前的细节，也会想象新的可能',
+          '做决定时，我会兼顾逻辑和感受',
+          '我愿意做计划，也会留出调整的空间'
+        ][axes.findIndex(axis => axis.length > 1)] : '换个场景，试试不同的工作方式';
+    const direction = result.ambiguous ? '用小项目试试不同岗位'
+      : result.leaders?.length > 1 ? '多个方向并列，先做项目探索' : result.ranked[0].name;
     if (current && current.open) current.close();
     const dialog = document.createElement('dialog');
     current = dialog;
@@ -2642,12 +2787,12 @@ const workstyle = {
     document.body.append(dialog);
     dialog.showModal();
     try {
-      const blob = await paintCard({code, title, line, direction});
+      const blob = await paintCard({code, pair, axes, title, line, direction, ambiguous: result.ambiguous});
       if (!dialog.open) return;
       url = URL.createObjectURL(blob);
-      img.alt = [code, title, line, direction, '扫码测评'].filter(Boolean).join('，');
+      img.alt = [names, title, line, direction, '扫码测评'].filter(Boolean).join('，');
       img.src = save.href = url;
-      save.download = 'AI职场人格-' + (code ? code + '-' : '') + title + '.png';
+      save.download = 'AI职场人格-' + [code || pair.join('-'), title].filter(Boolean).join('-') + '.png';
       img.hidden = save.hidden = false;
       status.textContent = '手机可长按图片保存，海报不含答卷和分数。';
       if (navigator.share && navigator.canShare && window.File) {
@@ -2676,6 +2821,282 @@ const workstyle = {
     }
   };
 })();
+// Read only the scored work habits and preferences from the saved answer sheet.
+(() => {
+  'use strict';
+  const tasks = {
+    q01:'找出用户最费时间的一步，判断 AI 能帮上什么忙',
+    q02:'从留存率回到用户操作，找出他们在哪一步离开',
+    q03:'访谈几位用户，看看同一个麻烦是否反复出现',
+    q04:'把一个繁琐流程画成原型，看看能省掉几次操作',
+    q05:'接入模型，调试从输入到输出的整条流程',
+    q06:'固定一批输入，逐项改变提示词或模型，找出结果波动的原因',
+    q07:'先试出模型容易出错的地方，再决定哪里需要人工确认',
+    q08:'做一个能演示的版本，让同事试用后再定方案',
+    q09:'给出错的回答分类，找出最常见的错误',
+    q10:'核对样本和统计口径，确认指标变化是否真实',
+    q11:'追查一次错误回答，分清该改输入、模型还是业务规则',
+    q12:'用改版前后的任务完成率，检验体验有没有改善',
+    q13:'给合作方演示一次真实任务，谈好各自要做的事',
+    q14:'弄清流程里谁使用、谁审批，再决定从哪里试点',
+    q15:'把不同意见整理成一项大家愿意一起验证的小实验',
+    q16:'在评审中讲清方案取舍，回应对效果和成本的追问'
+  };
+  // Avoid illustrating the same task twice when another preference is just as clear.
+  const themes = {
+    q01:'bizTrait',q02:'growthTrait',q03:'peopleTrait',q04:'exploreTrait',
+    q05:'techTrait',q06:'dataTrait',q07:'techTrait',q08:'exploreTrait',
+    q09:'dataTrait',q10:'dataTrait',q11:'foundationTrait',q12:'dataTrait',
+    q13:'peopleTrait',q14:'bizTrait',q15:'structureTrait',q16:'peopleTrait'
+  };
+  const examples = {
+    app:{
+      bizTrait:'做应用产品要跟进用户试用后的变化，例如写完一份周报到底能省多少时间。',
+      exploreTrait:'做应用产品时，先拿原型给用户试一次，很快就能发现哪里用不顺。',
+      growthTrait:'做应用产品还要跟踪功能上线后，用户是否愿意回来继续用。',
+      peopleTrait:'做应用产品时，和用户聊一次实际操作，常能发现他们放弃使用的原因。'
+    },
+    model:{
+      foundationTrait:'模型平台要在回答质量、响应时间和调用成本之间做取舍。',
+      techTrait:'做模型平台要弄清不同模型能处理什么任务，给接入团队选好工具。',
+      structureTrait:'模型平台升级前，要定好验收标准和出现问题时的回退方案。',
+      dataTrait:'做模型平台会用同一批请求比较不同模型的表现。'
+    },
+    eval:{
+      dataTrait:'做数据评测要把“这次回答不太好”变成一组能复现问题的样本。',
+      structureTrait:'做数据评测要先写清什么算答对，让不同的人能按同一标准打分。',
+      foundationTrait:'做数据评测会反复检查同类问题，确认模型升级后还能稳定答对。',
+      techTrait:'做数据评测时，了解模型的局限有助于设计能暴露问题的测试题。'
+    },
+    solution:{
+      peopleTrait:'做解决方案要和使用者、决策者分别聊清楚，确认怎样才算试点成功。',
+      structureTrait:'做解决方案要把客户的大目标拆成有期限、能验收的试点。',
+      growthTrait:'做解决方案要让客户看见试点带来的实际收益，才好决定是否扩大使用。',
+      bizTrait:'做解决方案要先了解客户的日常流程，才能选对试点场景。'
+    },
+    growth:{
+      growthTrait:'做增长商业化要追踪一次功能改动能否让更多试用者愿意付费。',
+      bizTrait:'做增长商业化要从用户的实际需求里，找出他们愿意付费的价值。',
+      dataTrait:'做增长商业化会对照不同用户的转化数据，验证哪种做法有效。',
+      structureTrait:'做增长商业化要在实验前定好目标、观察周期和停止条件。'
+    },
+    ops:{
+      structureTrait:'做产品运营要把一次活动拆成招募、试用和回访，安排好每一步。',
+      peopleTrait:'做产品运营常要组织用户试用，把现场反馈带回产品团队。',
+      growthTrait:'做产品运营会持续看新用户体验过一次后，有多少人愿意留下来。',
+      bizTrait:'做产品运营要弄清用户想完成什么任务，才能设计出实用的上手引导。'
+    }
+  };
+
+  function row(q, title, detail) {
+    return '<div class="reason" data-question="' + escapeHtml(q.id) + '"><span>第 ' +
+      Number(q.id.slice(1)) + ' 题</span><div><strong>' + escapeHtml(title) +
+      '</strong><p>' + escapeHtml(detail) + '</p></div></div>';
+  }
+
+  window.aiReasons = function (result, answers) {
+    if (!result?.leaders?.length || !answers || !result.signal) return '';
+    const habits = questions.slice(0,16);
+    const picks = questions.slice(16,24).map(q => {
+      const side = answers[q.id];
+      if (side !== 'left' && side !== 'right') return null;
+      return {q, label:q[side].label, trait:Object.keys(q[side].scores)[0]};
+    });
+    if (picks.includes(null) || habits.some(q => !/^[1-5]$/.test(answers[q.id]))) return '';
+    const {leaders, ambiguous, signal} = result;
+    const top = leaders[0];
+    const tied = leaders.length > 1;
+    const intro = ambiguous ? '六个方向都是 ' + top.score + ' 分。这次没有分出先后，可以对照下面的选择，想想自己更愿意反复做哪件事。'
+      : tied ? leaders.map(r=>r.short).join('、') + '均为 ' + top.score + ' 分，并列第一。先对照其中两类工作，看看你更愿意做哪一种。'
+      : top.score < 50 ? top.short + '在六个方向中相对靠前。先用一次小任务试试自己是否喜欢这类工作。'
+      : '';
+    const heading = ambiguous ? '哪些选择体现了你的偏好？' : tied ? '为什么这几个岗位会并列？' : '为什么推荐这个方向？';
+    const panel = rows => '<section class="panel reasons"><h2>' + heading + '</h2>' +
+      (intro ? '<p class="small">' + escapeHtml(intro) + '</p>' : '') + rows.join('') + '</section>';
+
+    // Q17–20 and Q21–24 revisit the same four trade-offs in different contexts.
+    if (ambiguous) {
+      const i = picks.slice(0,4).findIndex(p=>signal[p.trait] === 50);
+      if (i >= 0) {
+        const a = picks[i], b = picks[i+4];
+        const contexts = [
+          ['项目刚开始时，这一点更吸引你。','讲项目故事时，你又想突出另一面。'],
+          ['问题还不明朗时，你倾向从这里入手。','具体分配任务时，你又愿意先接另一类工作。'],
+          ['接到新任务时，你喜欢这样开始。','面对未知方向时，你又选了另一种做法。'],
+          ['选择岗位时，你更愿意承担这类目标。','考虑长期发展时，你又看重另一类积累。']
+        ];
+        return panel([row(a.q,a.label,contexts[i][0]), row(b.q,b.label,contexts[i][1] + '两次选择各占一半。')]);
+      }
+    }
+    const totals = {};
+    for (const q of habits) for (const [d,w] of Object.entries(q.dims)) totals[d] = (totals[d] || 0) + w;
+    const used = new Set();
+    let lastTheme;
+    function preference(role) {
+      // Require both choices on this axis to point the same way.
+      const pick = picks.filter(p=>signal[p.trait] === 100 && role.weights[p.trait] &&
+        examples[role.id]?.[p.trait] && !used.has(p.trait))
+        .sort((a,b)=>Number(a.trait === lastTheme)-Number(b.trait === lastTheme) ||
+          role.weights[b.trait]-role.weights[a.trait])[0];
+      if (!pick) return '';
+      used.add(pick.trait);
+      lastTheme = pick.trait;
+      return row(pick.q,pick.label,examples[role.id][pick.trait]);
+    }
+    function habit(role) {
+      // Select a habit by its contribution above the midpoint before rounding.
+      // If there are no positive answers, use the highest rating as a task to try.
+      const [best] = habits.filter(q=>!used.has(q.id)).map(q=>{
+        const value = Number(answers[q.id]);
+        const weight = Object.entries(q.dims).reduce((s,[d,w])=>s + w * (role.weights[d] || 0) / totals[d],0);
+        return {q,value,weight,gain:Math.max(0,value-3)*weight};
+      }).sort((a,b)=>b.gain-a.gain || b.value-a.value || b.weight-a.weight);
+      const {q,value} = best;
+      used.add(q.id);
+      lastTheme = themes[q.id];
+      const detail = value > 3 ? '做' + role.short + '时，这个习惯能帮你' + tasks[q.id] + '。'
+        : (value === 3 ? '这项自评居中。' : '这项自评偏低。') + '想了解' + role.short + '，可以先试着' + tasks[q.id] + '。';
+      return row(q,q.text,'你选了「' + likertLabels[value-1] + '」。' + detail);
+    }
+    if (tied) return panel(leaders.slice(0,2).map(role=>preference(role) || habit(role)));
+    return panel([habit(top), preference(top) || habit(top)]);
+  };
+})();
+// "0" keeps the original axis. "1" and "2" are valid only for an unresolved axis.
+function resolveStyleCode(base, preferences='0000'){
+  const pairs=['EI','NS','TF','JP'];
+  if(typeof preferences!=='string'||!/^[012]{4}$/.test(preferences))return null;
+  if(pairs.some((_,i)=>base[i]!=='X' && preferences[i]!=='0'))return null;
+  return pairs.map((pair,i)=>preferences[i]==='0'?base[i]:pair[Number(preferences[i])-1]).join('');
+}
+
+// Apply optional answers to the style only. Keep the original votes and rankings intact.
+function styleResult(raw,preferences){
+  const base=raw.persona||raw;
+  const code=resolveStyleCode(base.code,preferences)||base.code;
+  const variants=allCodes.filter(c=>[...code].every((letter,i)=>letter==='X'||letter===c[i]));
+  const style={...base,...personas[code],code,variants};
+  return raw.persona?{...raw,persona:style}:style;
+}
+function styleLabel(code){
+  if(personas[code])return code+' · '+personas[code].title;
+  const pair=allCodes.filter(c=>[...code].every((x,i)=>x==='X'||c[i]===x));
+  return pair.length===2?pair.join(' / '):'偏好较均衡';
+}
+function historyArt(code){
+  if(personas[code])return portrait(code);
+  return code.split('X').length===2?'双风格':'均衡';
+}
+function styleAxis(pair,amount,letter,threshold){
+  if(amount===0)return letter==='X'?'两端持平':letter+' · 补答倾向';
+  return pair[amount>0?0:1]+(Math.abs(amount)<threshold?' · 轻微倾向':' · 相对偏好');
+}
+const stylePairs=['EI','NS','TF','JP'];
+const styleWords=['对外协作','独立思考','探索可能','关注细节','逻辑分析','关注感受','提前规划','灵活调整'];
+function styleIntro(code){
+  const fixed=[...code].flatMap((x,i)=>x==='X'?[]:[styleWords[i*2+stylePairs[i].indexOf(x)]]);
+  const open=[...code].filter(x=>x==='X').length;
+  if(open===1){
+    return ['有些问题，你会先和同伴聊聊。有些问题，你更愿意独自想清楚。','你既关注当下的具体细节，也愿意探索新的可能。','做决定时，你会同时考虑判断标准和相关人的感受。','你愿意提前做计划，也会根据反馈灵活调整。'][code.indexOf('X')];
+  }
+  return (fixed.length?'你在'+fixed.join('、')+'上有一定倾向，其余偏好持平。':'四组偏好都持平。')+'可以回想最近一次合作，看看哪些做法对当时的你最有帮助。';
+}
+function styleHero(code){
+  const variants=allCodes.filter(c=>[...code].every((x,i)=>x==='X'||x===c[i]));
+  let art,headline,caption='我的职场人格';
+  if(variants.length===1){
+    art=portrait(code);
+    headline='<h2><strong>'+code+'</strong> '+personas[code].title+'</h2>';
+  }else if(variants.length===2){
+    caption='兼具两种风格';
+    art='<div class="multi duo">'+variants.map(c=>portrait(c)).join('')+'</div>';
+    headline='<h2 class="duo-names">'+variants.map(c=>'<span><b>'+c+'</b> '+personas[c].title+'</span>').join('')+'</h2>';
+  }else{
+    art='<div class="axis-grid" aria-hidden="true">'+[...code].map((x,i)=>{
+      const pair=stylePairs[i];
+      return '<div style="'+themed(allCodes[i*4])+'">'+(x==='X'?pair[0]+' / '+pair[1]:x)+'</div>';
+    }).join('')+'</div>';
+    caption='我的工作风格';
+    headline='<h2>偏好较均衡</h2><div class="balance-note">'+(code==='XXXX'?'四组偏好均持平':code.split('X').length-1+' 组偏好持平')+'</div>';
+  }
+  return '<div class="result-art">'+art+'</div><div class="style-copy"><p class="eyebrow">'+caption+'</p>'+headline+'</div>';
+}
+function compareStyles(style) {
+  return '<div class="alt-types">'+style.variants.map(c=>'<button type="button" data-code="'+c+'">'+c+' '+personas[c].title+'</button>').join('')+'</div>';
+}
+
+// The optional answers belong to a separate dialog, outside the original quiz form.
+function askStyleTies(baseCode, onConfirm) {
+  const prompts = [
+    ['EI', '需求还很模糊，你怎么理清思路？', '找同伴聊聊，边聊边梳理', '先独自写下思路，再找人讨论'],
+    ['NS', '看用户反馈，你先关注什么？', '几条反馈背后藏着哪些新机会', '用户具体在哪一步遇到了困难'],
+    ['TF', '两个方案各有得失，你先看哪点？', '哪个方案更符合约定的评估标准', '哪个方案更照顾使用者的感受'],
+    ['JP', '用一周做个小工具，你会怎么做？', '先排好每天的任务，按计划推进', '先做个原型，边试边定下一步']
+  ];
+  const ties = prompts.filter((_, i) => baseCode[i] === 'X');
+  if (document.querySelector('#tieDialog[open]')) return;
+  const dialog = document.createElement('dialog');
+  if (!ties.length || typeof dialog.showModal !== 'function') return onConfirm('0000');
+  dialog.id = 'tieDialog';
+  dialog.className = 'modal';
+  dialog.setAttribute('aria-labelledby', 'tieTitle');
+  dialog.setAttribute('aria-describedby', 'tieNote');
+  dialog.innerHTML = `
+    <div class="tie-head">
+      <h2 id="tieTitle">哪种做法更像你？</h2>
+      <button type="button" class="close" autofocus aria-label="返回答卷">×</button>
+    </div>
+    <div class="tie-body">
+      <p id="tieNote">你有 ${ties.length} 组偏好得分持平。补答只影响人格解读，不影响产品方向、岗位匹配和求职准备度。</p>
+      ${ties.map(([pair, question, a, b], i) => `
+        <fieldset data-pair="${pair}">
+          <legend><b>${i + 1}</b>${question}</legend>
+          <div class="tie-options">
+            ${[a, b, '两种都常用'].map((text, j) => `
+              <label><input type="radio" name="tie${pair}" value="${'120'[j]}"><span>${text}</span></label>
+            `).join('')}
+          </div>
+        </fieldset>
+      `).join('')}
+    </div>
+    <div class="tie-actions">
+      <button type="button" id="tieSkip" class="text-btn">跳过全部补答</button>
+      <button type="button" id="tieFinish" class="primary" disabled>查看报告</button>
+    </div>`;
+
+  const finish = dialog.querySelector('#tieFinish');
+  const dismiss = () => {
+    window.removeEventListener('hashchange', dismiss);
+    window.removeEventListener('pagehide', dismiss);
+    dialog.close();
+    dialog.remove();
+  };
+  function confirmChoice(preferences) {
+    if (!dialog.open) return;
+    dismiss();
+    onConfirm(preferences);
+  }
+  function updateProgress() {
+    const answered = dialog.querySelectorAll('input:checked').length;
+    finish.disabled = answered !== ties.length;
+    finish.textContent = finish.disabled ? '已答 ' + answered + ' / ' + ties.length + ' 题' : '查看报告';
+  }
+  dialog.onchange = updateProgress;
+  updateProgress();
+  finish.onclick = () => {
+    if (finish.disabled) return;
+    const values = prompts.map(([pair]) => dialog.querySelector('[name="tie' + pair + '"]:checked')?.value || '0');
+    confirmChoice(values.join(''));
+  };
+  dialog.querySelector('#tieSkip').onclick = () => confirmChoice('0000');
+  dialog.querySelector('.close').onclick = dismiss;
+  dialog.oncancel = event => { event.preventDefault(); dismiss(); };
+  window.addEventListener('hashchange', dismiss);
+  window.addEventListener('pagehide', dismiss);
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 
 // Only store valid responses and plan choices. A saved report never enters the submission path.
 const localReports=(()=>{
@@ -2712,7 +3133,7 @@ const localReports=(()=>{
          !Number.isSafeInteger(item.at)||item.at<0||item.at>8640000000000000)continue;
        const answers=clean(item.answers);
        if(answers&&Object.values(answers).every(hasAnswer)&&!saved.history.some(x=>x.id===item.id))
-         saved.history.push({id:item.id,at:item.at,answers,planSelection:selection(item.planSelection)});
+         saved.history.push({id:item.id,at:item.at,answers,planSelection:selection(item.planSelection),preferences:typeof item.preferences==='string'&&/^[012]{4}$/.test(item.preferences)?item.preferences:undefined});
      }
      if(!saved.draft&&saved.history.some(x=>x.id===data?.active))saved.active=data.active;
    }catch{}
@@ -2741,10 +3162,12 @@ const localReports=(()=>{
      refresh();
      data.draft=draft;data.active=null;write();
    },
-   complete(answers){
+   complete(answers,preferences='0000'){
      refresh();
      const existing=data.history.find(x=>same(x.answers,answers));
      const item=existing||{id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),at:Date.now(),answers:clean(answers)};
+     if(preferences==='0000')delete item.preferences;
+     else item.preferences=preferences;
      data.history=[item,...data.history.filter(x=>x!==existing)].slice(0,max);
      data.active=item.id;data.draft=null;write();
      return item;
@@ -2919,6 +3342,7 @@ const quickTest={
 };
 function renderResults(r,record,archived=false){
  displayedId=record.id;
+ $('assessment').hidden=true;
  r.planSelection=record.planSelection;
  $('editAnswer').hidden=archived;$('leaveReport').hidden=!archived;
  $('startOver').textContent=localReports.draft?'继续测评':'重新测评';
@@ -2941,17 +3365,16 @@ function renderResults(r,record,archived=false){
  }).join('');
  const axisLabels=['对外协作 / 独立研究','发现可能 / 关注细节','分析推理 / 关注感受','规划执行 / 灵活探索'];
  const styleStory=w?'<div class="story"><div><b>隐藏天赋</b>'+w.gift+'。</div><div><b>盲点提醒</b>'+w.blind+'</div><div><b>互补搭档 · <button class="text-btn" data-code="'+w.partner+'">'+w.partner+' '+personas[w.partner].title+'</button></b>'+w.why+'</div></div>':
- '<div class="alt-types"><b>可对照的工作风格</b>'+p.variants.map(c=>'<button data-code="'+c+'">'+c+' '+personas[c].title+'</button>').join('')+'</div>';
- const axes=p.axes.map(({pair,amount},i)=>'<div class="axis"><span>'+axisLabels[i]+'</span><b>'+ (amount===0?'两端持平':pair[amount>0?0:1]+(Math.abs(amount)<8?' · 轻微倾向':' · 相对偏好'))+'</b></div>').join('');
+ compareStyles(p);
+ const axes=p.axes.map(({pair,amount},i)=>'<div class="axis"><span>'+axisLabels[i]+'</span><b>'+ styleAxis(pair,amount,p.code[i],8)+'</b></div>').join('');
  const headline=r.ambiguous?'方向待探索':tied?r.leaders.map(a=>a.short).join('、')+' 并列':best.name;
- const artwork=w?portrait(p.code):'<div class="multi">'+p.variants.slice(0,4).map(c=>portrait(c)).join('')+'</div>';
- const html='<div class="summary" style="'+themed(p.code)+'">'+
- '<div class="result-art">'+artwork+'</div><div class="style-copy"><p class="eyebrow">我的职场人格</p><h2><strong>'+p.code+'</strong> '+p.title+'</h2></div>'+
+ const html='<div class="summary" style="'+themed(p.code)+'">'+styleHero(p.code)+
  '<div class="role-card"><div class="job-title"><span>'+(r.ambiguous?'六类岗位得分相同':tied?'并列推荐方向':'推荐岗位')+'</span><h2 id="roleHeadline">'+headline+'</h2></div>'+
  '<div class="score-pair"><div><span>岗位匹配度</span><strong id="matchValue">'+best.score+'<small> 分</small></strong></div>'+
  '<div><span>求职准备度</span><strong id="readyValue">'+bg.score+'<small> 分</small></strong></div></div></div>'+
  '<div class="buttons"><button class="primary" id="goPlan" type="button">查看四周计划 <span aria-hidden="true">↓</span></button><button id="openPoster" type="button" class="secondary">保存人格海报</button></div></div>'+
- '<section class="panel"><p class="persona-lead">'+p.description+'</p>'+styleStory+'<details><summary>查看工作风格解析</summary>'+(w?'<p>'+p.profile+'</p>':'')+axes+'<p class="small">字母来自本次自评中的相对偏好，X 表示两端持平。这是一套自定义职场探索题。</p></details></section>'+
+ aiReasons(r,record.answers)+
+ '<section class="panel"><p class="persona-lead">'+(w?p.description:styleIntro(p.code))+'</p>'+styleStory+'<details><summary>查看工作风格解析</summary>'+(w?'<p>'+p.profile+'</p>':'')+axes+'<p class="small">补答只用于区分持平的偏好。选择“两种都常用”或跳过时保留持平结果。岗位匹配度和求职准备度不受影响。</p></details></section>'+
  '<div class="split"><section class="panel"><p class="eyebrow">'+(tied?'探索建议':'推荐方向 · '+best.score+' 分')+'</p><h2>'+title+'</h2><p>'+desc+'</p>'+actions+
  '<div class="tags">'+[...new Set(focus.flatMap(x=>x.keywords.slice(0,3)))].slice(0,6).map(k=>'<span>'+k+'</span>').join('')+'</div></section>'+
  '<section class="panel"><h2>六类岗位匹配分</h2><div class="ranking">'+r.ranked.map(role=>'<div class="'+(role.score===best.score?'lead':'')+'"><span>'+role.name+'</span><i><i style="width:'+role.score+'%"></i></i><b>'+role.score+'</b></div>').join('')+'</div></section></div>'+
@@ -2978,7 +3401,8 @@ function compareChoice(r){
 }
 form.addEventListener('submit',event=>{
  event.preventDefault();
- const result=calculate();
+ if($('assessment').hidden)return;
+ const answers=getAnswers(),result=calculate(answers);
  if(result.missing.length){
    alertBox.textContent='还有 '+result.missing.length+' 题未完成，已定位到第一题。';
    result.missing.forEach(q=>$('box-'+q.id).classList.add('marked'));
@@ -2986,11 +3410,14 @@ form.addEventListener('submit',event=>{
    first.querySelector('input,textarea').focus({preventScroll:true});moveTo(first,'center');return;
  }
  alertBox.textContent='';
- const record=localReports.complete(getAnswers());
- updateSaveStatus();
- history.replaceState(null,'','#results');
- renderResults(result,record);
- submitCompletion(result);
+ askStyleTies(result.persona.code,preferences=>{
+   const record=localReports.complete(answers,preferences);
+   const resolved=styleResult(result,preferences);
+   updateSaveStatus();
+   history.replaceState(null,'','#results');
+   renderResults(resolved,record);
+   submitCompletion(resolved,answers);
+ });
 });
 $('plan').addEventListener('planchange',event=>{
  if(displayedId)localReports.updatePlan(displayedId,event.detail);
@@ -3041,12 +3468,12 @@ function populateHistory(){
  $('savedDraft').hidden=!localReports.draft;
  $('resumeDraft').textContent='继续测评 · 已答 '+localReports.count+' / 33 题';
  $('historyList').innerHTML=records.map(record=>{
-   const r=calculate(record.answers),p=r.persona;
+   const r=styleResult(calculate(record.answers),record.preferences),p=r.persona;
    const role=r.leaders.length===1?r.reportingRole.name:r.ambiguous?'方向待探索':r.leaders.map(a=>a.short).join('、')+' 并列';
    const date=formatDate(record.at);
    return '<div class="history-row" style="'+themed(p.code)+'"><button data-report-id="'+record.id+'" class="history-open">'+
-    '<span class="history-thumb">'+(personas[p.code]?portrait(p.code):p.code)+'</span><span><span class="history-date">'+date+'</span>'+
-    '<strong>'+p.code+' · '+p.title+'</strong><span class="history-role">'+role+'</span>'+
+    '<span class="history-thumb">'+historyArt(p.code)+'</span><span><span class="history-date">'+date+'</span>'+
+    '<strong>'+styleLabel(p.code)+'</strong><span class="history-role">'+role+'</span>'+
     '<span class="history-scores">匹配度 '+r.reportingRole.score+' 分　准备度 '+r.background.score+' 分</span></span></button>'+
     '<div class="history-actions"><button class="history-view" data-view="'+record.id+'">查看报告</button>'+
     '<button data-delete-id="'+record.id+'" aria-label="删除 '+date+' 的报告">删除</button></div></div>';
@@ -3117,7 +3544,7 @@ function displayPage(){
  }
  if(showQuiz)loadForm(localReports.draft||record?.answers);
  if(record&&hash!=='#assessment'){
-   renderResults(calculate(record.answers),record,archived);
+   renderResults(styleResult(calculate(record.answers),record.preferences),record,archived);
    if(hash==='#plan')$('plan').scrollIntoView({behavior:'instant',block:'start'});
  }else{
    const answers=getAnswers();
