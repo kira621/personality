@@ -784,6 +784,169 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
   #tieNote{font-size:13px}
 }
 @media(max-height:430px){#tieDialog .tie-head,#tieDialog .tie-actions{padding-block:6px}}
+.skill-map details{margin:0;border:none;padding:0}
+.skill-map summary{font-weight:750;font-size:18px;line-height:1.55;color:var(--ink)}
+.skill-map summary span{display:inline-block;white-space:nowrap;margin-left:8px;font-size:14px;font-weight:650;color:var(--accent)}
+.skill-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.skill-list>div{display:flex;flex-direction:column;gap:12px;color:var(--ink);background:#fbfcff;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:14px;line-height:1.7}
+.skill-list>div:has(:checked){border-color:var(--accent);background:var(--light)}
+.skill-list label,.quiz-data label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.skill-list input,.quiz-data input{flex:0 0 18px;width:18px;height:18px;margin:4px 0 0;accent-color:var(--accent)}
+.skill-list b{display:block;font-size:16px;margin-bottom:5px}
+.skill-list>div>div{margin:auto 0 0 28px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted)}
+.skill-list>div>div:before{content:'试一试　';color:var(--accent);font-weight:bold}
+.skill-map .small{margin:12px 0 0}
+.quiz-data{margin:0 0 22px;padding:0;border:none;color:var(--muted);font-size:13px;line-height:1.8}
+.quiz-data summary{display:list-item;width:fit-content;font-size:13px;font-weight:500;color:inherit;cursor:pointer}
+.quiz-data p{margin:8px 0;max-width:780px}
+.quiz-data label{width:fit-content}
+@media(max-width:690px){.skill-list{grid-template-columns:1fr}.skill-map summary{font-size:16px}.skill-list>div{padding:15px}.skill-map summary span{margin-left:4px}}
+#friendTools,#friendBanner{min-width:0;border:1px solid var(--line);border-radius:17px;background:white;font-size:14px}
+#friendBanner,.friend-rail{display:flex;align-items:center;gap:14px;padding:15px 22px}
+#friendBanner{margin:18px auto 0;color:#373f65;line-height:1.65}
+#assessment>#friendBanner{margin:0 0 14px}
+#friendHistory{font-size:inherit;margin-left:3px;text-decoration:underline;text-underline-offset:3px}
+#friendBanner .friend-dismiss{flex:none;margin-left:auto;font-size:22px;line-height:1;width:38px;height:38px;border-radius:50%;background:#f6f7fb;color:#565f79}
+.friend-icon,.friend-portrait{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:14px;color:var(--accent);background:var(--light);overflow:hidden}
+.friend-icon svg{height:55%;width:55%}
+.friend-portrait img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.friend-summary{min-width:0;flex:1}
+.friend-summary strong,.friend-summary span{display:block}
+.friend-summary strong{font-size:16px;color:#252c50;line-height:1.55}
+.friend-summary span,.friend-limit,.friend-privacy{font-size:13px;line-height:1.7;color:#5a637f}
+.friend-controls,.friend-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.friend-actions{padding-top:15px}
+.friend-actions button,.friend-controls button{min-height:42px}
+.friend-controls .friend-invite,.friend-controls .friend-accept{padding:8px 18px;border-radius:11px;color:var(--accent);font-weight:700;background:var(--light)}
+.friend-controls .friend-invite:hover,.friend-controls .friend-accept:hover{box-shadow:inset 0 0 0 1px currentColor}
+#friendDialog{width:min(92vw,480px);padding:0 24px 24px}
+#friendDialog h2,.friend-analysis h2{font-size:21px}
+#friendDialog .close{flex-shrink:0}
+#friendDialog .friend-select{display:block;font-size:14px;font-weight:650}
+#friendDialog select,#friendDialog textarea{display:block;width:100%;margin-top:6px;background:#fff;color:#23284a;border:1px solid #d5d9e8;border-radius:10px;min-height:44px;padding:8px 12px;line-height:1.5;font-family:inherit;font-size:16px;font-weight:400}
+#friendDialog .friend-preview{margin:16px 0 12px;background:var(--light);border-radius:13px;font-size:15px;line-height:1.72;padding:13px 16px;color:#263051}
+.friend-preview b{display:block;color:var(--accent);font-size:13px;margin:0 0 4px}
+.friend-preview small{display:block;margin-top:6px;font-size:13px}
+.friend-consent{cursor:pointer;margin-top:12px;display:flex;gap:9px;align-items:flex-start;min-height:40px;line-height:1.65;font-size:14px}
+.friend-consent input{width:18px;height:18px;flex:none;accent-color:var(--accent);margin:2px 0 0}
+#friendDialog .friend-actions button{flex:1}
+#friendDialog button:disabled{cursor:default;transform:none;box-shadow:none;background:#edf0f7;color:#656d84;border-color:transparent}
+#friendDialog .friend-status:not(:empty){padding-top:12px;color:var(--accent);font-size:14px}
+#friendDialog textarea{font-size:14px;overflow-wrap:anywhere;resize:vertical}
+.friend-analysis{padding:24px 28px;scroll-margin:14px;outline:none}
+.friend-profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.friend-profile{display:flex;align-items:center;gap:12px;min-width:0;border-radius:14px;padding:13px 16px;background:#f7f8fc}
+.friend-profile .friend-portrait,.friend-profile .friend-icon{width:58px;height:58px;border-radius:50%}
+.friend-profile strong,.friend-profile small,.friend-profile div>span{display:block;line-height:1.55}
+.friend-profile small,.friend-profile div>span{color:#59607e;font-size:13px}
+.friend-profile strong{color:#252b52;font-size:16px;text-wrap:balance}
+.friend-analysis table{width:100%;border-collapse:collapse;table-layout:fixed}
+.friend-analysis th,.friend-analysis td{font-size:14px;text-align:left;padding:9px 0;border-bottom:1px solid #e8eaf4;line-height:1.5}
+.friend-analysis th:first-child{width:26%;color:#606883;font-weight:500}
+.friend-analysis td{color:#343d5f}
+.friend-tip{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:8px 20px;margin-top:18px;padding:16px 18px;border-radius:13px;background:var(--light);line-height:1.7}
+.friend-tip b{color:var(--accent)}
+.friend-limit{margin-top:12px}
+.friend-analysis .friend-clear{padding:0 10px}
+@media(max-width:680px){
+ #friendBanner,.friend-rail{gap:10px;padding:12px 14px}
+ #friendBanner{font-size:13px;margin-top:12px}
+ #friendBanner .friend-icon{display:none}
+ #friendTools{border-radius:14px}
+ .friend-rail .friend-icon{width:35px;height:35px;border-radius:11px}
+ .friend-summary strong{font-size:14px}
+ .friend-summary span{font-size:12px;line-height:1.5}
+ .friend-controls{gap:4px}
+ .friend-controls button{font-size:13px}
+ .friend-controls .friend-invite,.friend-controls .friend-accept{padding-inline:11px}
+ .friend-rail:has(.friend-accept){flex-wrap:wrap;gap:7px 10px}
+ .friend-rail:has(.friend-accept) .friend-summary{min-width:75%}
+ .friend-rail:has(.friend-accept) .friend-controls{width:100%;gap:16px}
+ .friend-rail .friend-accept{flex:1}
+ .friend-rail .friend-clear{padding-inline:12px}
+ .friend-analysis{padding:17px 15px}
+ #friendDialog{padding:0 16px 18px}
+ #friendDialog h2,.friend-analysis h2{font-size:19px}
+ .friend-profile{flex-direction:column;text-align:center;gap:6px;align-items:center;padding:12px 6px}
+ .friend-profile .friend-portrait,.friend-profile .friend-icon{width:48px;height:48px}
+ .friend-profile strong{font-size:14px}
+ .friend-profile small,.friend-profile div>span{font-size:12px;text-wrap:pretty}
+ .friend-profiles{gap:8px;margin:14px 0 6px}
+ .friend-analysis th,.friend-analysis td{font-size:13px}
+ .friend-tip{grid-template-columns:1fr;gap:2px;padding:12px 14px}
+ .friend-tip p+b{margin-top:8px}
+ .friend-actions{gap:8px}
+ .friend-analysis .primary{padding-inline:14px;font-size:14px}
+ .friend-analysis .friend-clear{padding-inline:4px}
+ .friend-actions .friend-reply{flex:1}
+}
+@media(max-width:415px){
+ .friend-rail:not(:has(.friend-accept)) .friend-icon{display:none}
+ .friend-rail:not(:has(.friend-accept)) .friend-summary span{display:none}
+}
+@media(max-width:360px){
+ .friend-rail{padding:10px}
+ .friend-controls .friend-invite{padding-inline:9px}
+ .friend-summary strong{font-size:13px}
+ .friend-analysis th:first-child{width:27%}
+ .friend-analysis .friend-clear{font-size:13px}
+ .friend-analysis .primary{font-size:13px;padding-inline:10px}
+ .friend-analysis .friend-limit{font-size:12px}
+}
+#roleEvidence{min-width:0}
+#roleEvidence .ev-head,#roleEvidence .ev-bar,#roleEvidence .ev-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#roleEvidence h2{font-size:21px;line-height:1.4;letter-spacing:-.02em}
+#roleEvidence .ev-optional{padding:2px 8px;border-radius:6px;color:#53607b;background:#f0f3fa;font-size:12px;font-weight:600}
+#roleEvidence .ev-intro,#roleEvidence .ev-choose,#roleEvidence details p{font-size:14px;line-height:1.65;margin-top:8px}
+#roleEvidence .ev-roles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:19px 0 18px}
+#roleEvidence .ev-role{background:#f6f7fc;color:#323955;border:1px solid transparent;border-radius:11px;line-height:1.55;font-size:14px;padding:11px 1px;text-align:center}
+#roleEvidence .ev-role small{color:#656b82;display:block;font-size:12px;margin-top:2px}
+#roleEvidence .ev-role[aria-pressed=true]{border-color:#6355d6;background:#f0efff;box-shadow:0 0 0 .5px #6355d6;color:#4233b7}
+#roleEvidence .ev-role[aria-pressed=true] small{color:inherit}
+#roleEvidence .ev-bar{justify-content:space-between;row-gap:3px}
+#roleEvidence h3{font-size:17px}
+#roleEvidence .ev-count{font-size:13px;font-weight:600;color:#4b5381}
+#roleEvidence .ev-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:18px;align-items:center;padding:16px 0}
+#roleEvidence .ev-row+.ev-row{border-top:1px solid var(--line)}
+#roleEvidence .ev-question{font-size:15px;font-weight:600;color:#282e4f;line-height:1.6}
+#roleEvidence .ev-example{font-size:13px;line-height:1.65;color:#565f7d;margin-top:5px}
+#roleEvidence .ev-example b{color:#5647bb;margin-right:8px}
+#roleEvidence .ev-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#roleEvidence .ev-choices label{cursor:pointer;position:relative}
+#roleEvidence .ev-choices input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#roleEvidence .ev-choices span{display:flex;align-items:center;justify-content:center;min-height:42px;background:#fff;border:1px solid #dce0ed;border-radius:9px;line-height:1.4;color:#474e6a;font-size:14px}
+#roleEvidence .ev-choices :checked+span{font-weight:650;color:#fff;background:#5544ce;border-color:#5544ce}
+#roleEvidence .ev-choices :checked+span:before{content:"";width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 6px 0 0}
+#roleEvidence .ev-choices :focus-visible+span{outline:2px solid #8f80e8;outline-offset:2px}
+@media(hover:hover){#roleEvidence .ev-choices label:hover span,#roleEvidence .ev-role:hover{border-color:#8879ea}}
+#roleEvidence .ev-tip{background:#f6f6fd;border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.7;color:#414867}
+#roleEvidence .ev-tip strong{color:#493abd;margin-right:10px}
+#roleEvidence .ev-foot{justify-content:space-between;margin:8px 0 1px}
+#roleEvidence .ev-foot button{min-height:44px;font-size:14px;font-weight:650;color:#4d3bc0}
+#roleEvidence .ev-foot .ev-reset{color:#5f6680;font-size:13px;font-weight:500}
+#roleEvidence .ev-note{font-size:13px;color:#606881}
+#roleEvidence .ev-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#roleEvidence details{margin-top:13px;padding-top:12px}
+#roleEvidence summary{width:fit-content}
+@media(max-width:850px){
+ #roleEvidence .ev-row{grid-template-columns:1fr;gap:11px}
+ #roleEvidence .ev-roles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #roleEvidence .ev-role{padding:8px 1px}
+ #roleEvidence .ev-choices span{min-height:44px}
+}
+@media(max-width:680px){
+ #roleEvidence h2{font-size:19px}
+ #roleEvidence h3{font-size:16px}
+ #roleEvidence .ev-intro,#roleEvidence .ev-choose,#roleEvidence details p{font-size:13px}
+ #roleEvidence .ev-roles{margin:15px 0;gap:6px}
+ #roleEvidence .ev-role{font-size:13px}
+ #roleEvidence .ev-row{padding:14px 0}
+ #roleEvidence .ev-question{font-size:14px}
+ #roleEvidence .ev-tip{padding:11px 12px;font-size:13px}
+ #roleEvidence .ev-choices span{font-size:13px}
+ #roleEvidence .ev-foot{row-gap:0}
+ #roleEvidence .ev-note{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -798,9 +961,9 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 <section class="edition all-pm" aria-labelledby="pmTitle">
 <div class="edition-art" id="pmArt" aria-hidden="true"></div>
 <div class="ed-copy">
-<div class="edition-name"><i></i>全产品经理版<span>28 题</span></div>
+<div class="edition-name"><i></i>全产品经理版<span>36 题</span></div>
 <h2 id="pmTitle">你会做出<br><em>什么样的产品</em>？</h2>
-<p>探索 8 类产品和 4 种职能，<br>找到想做的实战项目。</p>
+<p>探索 8 类产品和 4 种职能，<br>试做 4 道业务决策题。</p>
 <div class="ed-actions"><a id="pmStart" class="primary" href="./pm.html"><span>开始测评</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a id="pmRestart" href="./pm.html#new" class="text-btn" hidden>重新测评</a></div>
 </div>
 </section>
@@ -809,7 +972,7 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 <div class="ed-copy">
 <div class="edition-name"><i></i>AI 产品版<span>33 题</span></div>
 <h2 id="heroTitle">你适合哪一种<br><em>AI 产品岗位</em>？</h2>
-<p>匹配 6 类 AI 产品岗位，<br>查看准备度和四周计划。</p>
+<p>匹配 6 类 AI 产品岗位，<br>核对作品和求职准备度。</p>
 <div class="ed-actions"><a class="primary" href="#assessment" id="start">开始测评<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><span id="launchHint" class="visually-hidden"></span><button class="text-btn" id="newAssessment" type="button" hidden>重新测评</button></div>
 </div>
 </section>
@@ -839,6 +1002,9 @@ dialog.pc-dialog::backdrop { background: rgba(7, 13, 43, .66); }
 <div class="buttons result-end"><button type="button" class="secondary" id="editAnswer">检查答案</button><a href="#top" class="secondary" id="leaveReport" hidden>返回首页</a><button class="primary" id="posterAgain">保存人格海报</button></div>
 </section>
 <footer>产品人格测评<span>基于自评的职业探索工具，仅供参考。结果不代表心理诊断或录用概率。</span></footer>
+<details class="quiz-data"><summary>使用统计与隐私设置</summary>
+<p>为改进测评，本站用随机浏览器标识统计来源、页面访问、测评完成、报告阅读和分享操作。使用统计中不包含答卷、作品自查内容或好友对比结果。关闭后仍可正常测评，生成报告时仍会按答题页说明提交答卷。</p>
+<label><input id="usageToggle" type="checkbox">允许匿名使用统计</label></details>
 </main>
 <dialog id="historyDialog" class="modal" aria-labelledby="historyTitle" aria-describedby="historyNotice">
 <div class="modal-top"><h2 id="historyTitle">历史报告</h2><button class="close" autofocus aria-label="关闭历史报告">×</button></div>
@@ -2727,7 +2893,7 @@ const workstyle = {
     label(ambiguous ? '我的下一步' : '值得探索的方向', 70, 1206, 36, 600, '#bfc7f7', 641);
     label(direction, 68, 1290, 55, 800, '#fff', 668);
     label('扫码测测你的 AI 职场人格  →', 70, 1378, 34, 500, '#dbe1ff', 658);
-    const qr = drawQrCanvas(ASSESSMENT_URL);
+    const qr = drawQrCanvas(ASSESSMENT_URL+'?p');
     g.imageSmoothingEnabled = false;
     // 29 modules + 8 quiet-zone modules, exactly 6 pixels each.
     g.drawImage(qr, 790, 1174, 222, 222);
@@ -2804,7 +2970,7 @@ const workstyle = {
         share.onclick = async () => {
           share.disabled = true;
           try {
-            await navigator.share({files: [file], title: '我的职场人格 · ' + title});
+            await navigator.share({files: [file], title: '我的职场人格 · ' + title});window.quizEvent?.('share_native');
           } catch (error) {
             if (dialog.open && error.name !== 'AbortError') {
               status.textContent = '当前无法直接分享，已尝试下载。也可以长按图片保存。';
@@ -3099,6 +3265,682 @@ function askStyleTies(baseCode, onConfirm) {
 
 
 // Only store valid responses and plan choices. A saved report never enters the submission path.
+// Growth uses fixed enums. Never send answer text, report IDs, URL fragments or invitation payloads.
+(() => {
+  'use strict';
+  const edition=document.getElementById('landing')?'ai':'pm';
+  const origin='https://admin.kiraown.com';
+  const key='quiz.audience.v1.';
+  const get=(k,session=false)=>{try{return (session?sessionStorage:localStorage).getItem(key+k)}catch{return null}};
+  const set=(k,v,session=false)=>{try{(session?sessionStorage:localStorage).setItem(key+k,v)}catch{}};
+  const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  const pick=(k,session=false)=>{
+    const saved=get(k,session);
+    if(saved&&/^[0-9a-f]{32}$/.test(saved))return saved;
+    const v=random();set(k,v,session);return v;
+  };
+  const channels={direct:'直接访问',portfolio:'个人独立站',friend:'好友邀请',poster:'测评海报',wechat:'微信',xhs:'小红书',douyin:'抖音',other:'其他渠道'};
+  const sourceOf=()=>{
+    if(location.hash.startsWith('#compare='))return 'friend';
+    const p=new URLSearchParams(location.search);
+    if(p.has('p'))return 'poster';
+    const v=(p.get('src')||p.get('utm_source')||'').toLowerCase();
+    if(v)return Object.hasOwn(channels,v)?v:'other';
+    let ref='';
+    try{ref=new URL(document.referrer).hostname}catch{}
+    if(ref==='ai.kiraown.com')return 'portfolio';
+    if(ref&&ref!==location.hostname)return 'other';
+    const last=get('channel',true);
+    return Object.hasOwn(channels,last)&&Date.now()-Number(get('touch',true))<1800000?last:'direct';
+  };
+  let source=sourceOf();
+  let disabled=false;
+  const allowed=()=>!disabled&&location.origin==='https://personality.kiraown.com' && get('disabled')!=='1' && !navigator.globalPrivacyControl && navigator.doNotTrack!=='1';
+  let visitorId,visitId,sessionId,first,visitSince,opened=false;
+  function post(path,data){
+    if(!allowed())return;
+    try{fetch(origin+path,{method:'POST',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{})}catch{}
+  }
+  const touch=()=>{set('touch',String(Date.now()),true);set('channel',source,true)};
+  window.quizEvent=(event,mode=edition)=>{
+    if(!allowed())return;
+    try{
+      if(event==='invite_open')source='friend';
+      touch();
+      visitorId ||= pick('growth');
+      post('/api/quiz-growth',{version:1,mode,event,source,visitorId,eventId:random()});
+    }catch{}
+  };
+  // General site page views use an unrelated ID and only the two public paths.
+  function page(type){
+    if(!allowed()||!visitId||!sessionId)return;
+    const mobile=/mobile|iphone|ipod/i.test(navigator.userAgent);
+    post('/collect',{type,page:edition==='pm'?'/pm.html':'/',site:'mbti',visitor_id:visitId,session_id:sessionId,
+      is_new:first, title:document.title,utm_source:channels[source],device:/ipad|tablet/i.test(navigator.userAgent)?'平板':mobile?'手机':'电脑',
+      duration_ms:type==='session_end'?Date.now()-visitSince:0});
+  }
+  const home=()=>!document.getElementById('landing')?.hidden&&edition==='ai';
+  window.quizOpened=()=>{if(!opened)window.quizEvent('start');opened=true};
+  window.quizHome=()=>{opened=false;window.quizEvent('home','home')};
+  let stop=()=>{};
+  window.stopQuizReport=()=>{stop();stop=()=>{}};
+  window.observeQuizReport=record=>{
+    window.stopQuizReport();opened=false;
+    const host=document.getElementById('report'), plan=document.getElementById('plan');
+    const evidence=host.querySelector('.reasons');
+    if(!allowed()||!evidence)return;
+    let elapsed=0,wasVisible=false,read=false,viewed=false,then=performance.now(),active=!document.hidden;
+    const inView=el=>{const b=el.getBoundingClientRect();return b.width>0&&Math.min(b.bottom,innerHeight)-Math.max(b.top,0)>=Math.min(95,b.height*.5)};
+    function tick(){
+      const now=performance.now();
+      if(active)elapsed+=Math.min(now-then,1100);
+      active=!document.hidden;then=now;
+      if(!active||host.closest('[hidden]')||document.querySelector('dialog[open]'))return;
+      if(inView(evidence))wasVisible=true;
+      if(!viewed&&plan.children.length&&inView(plan)){viewed=true;window.quizEvent('plan_view')}
+      if(!read&&wasVisible&&elapsed>=15000){read=true;window.quizEvent('report_read')}
+      if(read&&viewed)window.stopQuizReport();
+    }
+    const timer=setInterval(tick,500);
+    document.addEventListener('visibilitychange',tick);
+    stop=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tick)};
+  };
+  document.addEventListener('click',e=>{if(e.target.closest('a.pc-save[download]'))window.quizEvent('poster_save')});
+  const control=document.getElementById('usageToggle');
+  if(control){
+    control.checked=allowed();
+    control.disabled=!!navigator.globalPrivacyControl||navigator.doNotTrack==='1';
+    control.onchange=()=>{
+      disabled=!control.checked;
+      set('disabled',control.checked?'0':'1');
+      if(!control.checked)window.stopQuizReport();
+    };
+  }
+  if(!allowed())return;
+  try{
+    first=!get('visit');visitId=pick('visit');sessionId=pick('session',true);
+    const day=Math.floor((Date.now()+28800000)/86400000);
+    if(Number(get('visited'))>0&&Number(get('visited'))<day)window.quizEvent('return_visit',edition==='pm'?'pm':'home');
+    set('visited',String(day));
+    visitSince=Date.now();page('pageview');touch();
+    window.addEventListener('pagehide',()=>page('session_end'));
+    window.addEventListener('pageshow',e=>{if(e.persisted){first=false;visitSince=Date.now();page('pageview');if(home())window.quizHome()}});
+  }catch{}
+})();
+
+// Work samples are self-checks. No ability score is inferred from an interest or a checklist.
+(() => {
+ const fields=[
+  ['用户洞察','有一段访谈原话，能解释用户当时想完成什么，以及最费时间的一步。','请一位用户演示最近一次操作，写下预期、行为和卡点。'],
+  ['产品设计','有一个能让陌生人独立操作的原型，包含正常路径和出错后的恢复方式。','用三张草图画出输入、结果和操作失败后的下一步。'],
+  ['产品战略','有一份取舍记录，写清首批用户、替代方案，以及为什么暂缓另一个方向。','选出两个目标人群，写下什么证据会让你改变优先顺序。'],
+  ['数据分析','有一张指标对照表，说明样本、分母、时间范围和可能的其他解释。','从一次数据波动出发，先核对口径，再写下两种可能成因。'],
+  ['用户增长','有一份从触达到复用的转化记录，能定位流失并说明如何验证改动。','列出新用户的三步路径，选择一个环节设计对照实验。'],
+  ['商业化','有一份定价或成本测算，能解释谁会付费、为什么付费、如何回本。','比较轻度与重度用户在两种付费方案下的收入和成本。'],
+  ['技术理解','能用流程图讲清数据如何流转、依赖哪些服务，以及超时后怎么处理。','挑一次提交操作，画清前端、服务端、存储与失败重试。'],
+  ['项目管理','有一份交付计划，标出负责人、依赖、最晚决策时间和延期预案。','假设排期缩短一半，写下优先交付项和需要确认的风险。'],
+  ['沟通影响力','有一次分歧的处理记录，能说清各方目标、取舍依据和最终约定。','准备一页资源申请，给出预期收益、最小投入和暂停条件。'],
+  ['AI 专项能力','能展示同一批样本的两版模型输出、错误归因和效果成本对比。','选五个典型输入和两个反例，只改变一个提示条件，逐条记录差异。']
+ ];
+ const priority={app:[0,1,9],model:[6,9,3],eval:[3,9,6],solution:[8,7,2],ops:[0,4,8],growth:[4,3,5],experience:[0,1,3],strategy:[2,7,8],business:[5,2,3]};
+ const prefix='quiz.skills.v1.',cache=new Map();
+ window.clearSkillMap=(mode,id)=>{
+   const base=prefix+mode+'.',matches=k=>id?k===base+id:k.startsWith(base);
+   for(const k of cache.keys())if(matches(k))cache.delete(k);
+   try{for(const k of Object.keys(localStorage))if(matches(k))localStorage.removeItem(k)}catch{}
+ };
+ window.mountSkillMap=(r,record,mode)=>{
+   const leaders=mode==='ai'?r.leaders:r.focusLeaders;
+   const seed=leaders.length===1?priority[leaders[0].id]:[];
+   const order=[...new Set([...(seed||[]),...fields.keys()])];
+   const key=prefix+mode+'.'+record.id;
+   let state=cache.get(key),saved=true;
+   try{state=state??localStorage.getItem(key)}catch{saved=false}
+   state=/^[01]{10}$/.test(state)?state:'0000000000';
+   const panel=document.createElement('section');panel.className='panel skill-map';
+   panel.innerHTML='<details><summary>产品经理的 10 项能力，你能展示哪些？<span></span></summary><p class="small">按你的工作方向排列。勾选已有的项目材料，未勾选项可作为练习。自查不会影响测评分数。</p><div class="skill-list"></div><p class="small skill-local"></p></details>';
+   const list=panel.querySelector('.skill-list');
+   function update(){
+     panel.querySelector('summary span').textContent='已备 '+(state.split('1').length-1)+' / 10';
+     panel.querySelector('.skill-local').textContent=saved?'自查进度只保存在本机，随报告删除。':'当前仅在本页保留进度。';
+   }
+   for(const i of order){
+     const [name,proof,task]=fields[i], row=document.createElement('div');
+     row.innerHTML='<label><input type="checkbox"><span><b>'+name+'</b>'+proof+'</span></label><div>'+task+'</div>';
+     const input=row.querySelector('input');input.checked=state[i]==='1';
+     input.onchange=()=>{
+       state=state.slice(0,i)+(input.checked?'1':'0')+state.slice(i+1);
+       cache.set(key,state);
+       try{localStorage.setItem(key,state);saved=true}catch{saved=false}
+       update();
+     };
+     list.append(row);
+   }
+   update();document.getElementById('report').append(panel);
+ };
+})();
+
+// Two-way invitations. The fragment contains a versioned set of public enums only.
+// A returned invitation always describes the sender, never the recipient.
+(() => {
+  'use strict';
+  const HOME='https://personality.kiraown.com/';
+  const KEY='pm.compare.invite.v1';
+  const EDITIONS={ai:'AI 产品版',pm:'全产品经理版'};
+  const directions={
+    ai:{app:'AI 应用产品经理',model:'平台/模型产品经理',eval:'数据评测产品经理',solution:'行业解决方案产品经理',growth:'增长/商业化产品经理',ops:'AI 产品运营/项目推进'},
+    pm:{ai:'AI 产品',tool:'效率工具',social:'社交产品',content:'内容社区',commerce:'电商产品',game:'游戏产品',enterprise:'企业服务',hardware:'智能硬件'}
+  };
+  const axes=[
+    ['沟通','E','先和人聊','I','独立思考','有人想当场讨论，有人需要先想一想。','开会前各写一个想法，会上用十分钟做选择。','先写想法，再一起讨论','约好把各自的想法写在同一页，再当面选一个。'],
+    ['观察','N','探索可能','S','关注细节','一个人在想下一版，另一个人还在核对这次的问题。','让每个新想法都对应一条具体反馈，再决定先试哪一个。','把新点子和用户反馈配起来','分别拿出一个新机会和一条用户原话，看看能否配上。'],
+    ['判断','T','分析推理','F','关注感受','讨论方案时，数据表现和用户感受可能指向两个选择。','先定一个可量化的目标，再约定一种绝不能牺牲的用户体验。','一起核对数据和用户感受','做决定前，各举一条数据和一个用户故事互相核对。'],
+    ['节奏','J','提前规划','P','灵活调整','一个人希望尽早定下范围，另一个人想边做边试。','先约定共同的交付时间，中间留一次调整方案的机会。','定好期限，留一次调整机会','定一个交付时间和一次中途复盘，事先说好何时值得改方案。']
+  ];
+  const blindSpots={
+    E:'聊完容易以为已经说定了，散会后却记住了不同的结论。',I:'各自思考太久，可能到交付时才发现理解不一致。',
+    N:'两个人都在提新点子，可能迟迟定不下来先试哪一个。',S:'如果都在打磨细节，可能会忽略更简单的解法。',
+    T:'如果只看数据，可能漏掉用户还没说出来的顾虑。',F:'如果想照顾每个人的感受，可能难以决定先解决谁的问题。',
+    J:'原计划一旦定好，临时出现的新反馈可能很难被采纳。',P:'两个人都想再试一试，交付时间可能会一推再推。'
+  };
+  const tasks={
+    E:'约一位使用者，听听上次遇到的麻烦',I:'梳理现有反馈，写下最想解决的问题',
+    N:'提出两种不同的解决思路',S:'还原一次真实操作，标出最容易卡住的一步',
+    T:'列出两种方案的成本和验收标准',F:'访谈一次，了解使用者最担心的后果',
+    J:'列出第一版的范围和交付时间',P:'用一个简单原型验证最不确定的假设'
+  };
+  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="7" r="3.5"/><path d="M2 20v-1.5a6.5 5 0 0 1 13 0V20M15.5 3.8a3.5 3.5 0 0 1 0 6.5m2 3.4c2.7.7 4.5 2.2 4.5 5V20"/></svg>';
+  const own=(map,name)=>Object.prototype.hasOwnProperty.call(map,name);
+  const event=name=>{try{window.quizEvent?.(name)}catch{}};
+  function parse(value){
+    if(typeof value!=='string'||value.length>28)return null;
+    const m=/^1\.(ai|pm)\.([EIX][NSX][TFX][JPX])(?:\.([a-z]{2,10}))?$/.exec(value);
+    if(!m||m[0]!==value||(m[3]&&!own(directions[m[1]],m[3])))return null;
+    return {mode:m[1],code:m[2],direction:m[3]||''};
+  }
+  function label(code){
+    return styleLabel(code);
+  }
+  const read=()=>{try{return sessionStorage.getItem(KEY)}catch{return null}};
+  function store(raw){
+    try{if(raw)sessionStorage.setItem(KEY,raw);else sessionStorage.removeItem(KEY)}catch{}
+  }
+  let incoming=null, inMemory=false, currentMode, invalid=false;
+  function receive(){
+    const hash=location.hash;
+    if(!hash.startsWith('#compare='))return false;
+    const raw=hash.slice('#compare='.length);
+    // Strip untrusted content before the host quiz handles its own hash navigation.
+    history.replaceState(history.state,'',location.pathname+location.search);
+    incoming=parse(raw);
+    invalid=!incoming;
+    store(incoming&&raw);
+    inMemory=!!incoming&&read()!==raw;
+    const handoff=inMemory&&currentMode==='pm'&&document.referrer.startsWith(location.origin+'/');
+    if(incoming&&!handoff)event('invite_open');
+    banner();
+    return true;
+  }
+  function discard(){
+    incoming=null;invalid=false;inMemory=false;
+    store(null);
+    banner();
+  }
+  function banner(){
+    document.getElementById('friendBanner')?.remove();
+    const host=document.getElementById('landing')||document.getElementById('assessment');
+    const target=document.getElementById('pmStart');
+    if(target?.dataset.friendOriginal){
+      target.setAttribute('href',target.dataset.friendOriginal);
+      delete target.dataset.friendOriginal;
+    }
+    if(!host||(!invalid&&!incoming))return;
+    const bar=document.createElement('aside');
+    bar.id='friendBanner';
+    bar.setAttribute('aria-label','好友邀请');
+    const message=invalid?'邀请链接无效，你仍可正常测评。':currentMode==='pm'?
+      '好友邀请你对比协作风格。生成报告后可以选择是否对比。':
+      '好友邀请你对比协作风格。任选一版开始，或';
+    bar.innerHTML='<div class="friend-icon">'+icon+'</div><div>'+message+
+      (incoming?' <button type="button" id="friendHistory" class="text-btn">查看历史报告</button>':'')+
+      '</div><button type="button" class="friend-dismiss" aria-label="关闭并清除邀请">×</button>';
+    bar.querySelector('.friend-dismiss').onclick=()=>{discard();document.getElementById(currentMode==='pm'?'quizTitle':'pmStart')?.focus()};
+    if(incoming){
+      bar.querySelector('#friendHistory').onclick=()=>document.getElementById('historyBtn')?.click();
+      // A normal tab keeps the invitation in sessionStorage on cross-edition navigation.
+      // Where storage is disabled, hand it off through another fragment, never the query string.
+      if(inMemory&&target){
+        const {mode,code,direction}=incoming;
+        target.dataset.friendOriginal=target.getAttribute('href');
+        target.setAttribute('href','./pm.html#compare=1.'+mode+'.'+code+(direction?'.'+direction:''));
+      }
+    }
+    host.prepend(bar);
+  }
+  window.prepareFriendInvite=mode=>{
+    currentMode=mode;
+    if(!receive()){
+      incoming=parse(read());
+      banner();
+    }
+    window.addEventListener('hashchange',receive,true);
+    window.addEventListener('pageshow',ev=>{
+      if(!ev.persisted||inMemory)return;
+      incoming=parse(read());invalid=false;banner();
+      // A cached result may no longer correspond to this tab's invitation.
+      const host=document.getElementById('friendTools');
+      if(host?.refreshFriendInvite)host.refreshFriendInvite();
+    });
+  };
+
+  function compose(me,returning){
+    if(document.getElementById('friendDialog'))return;
+    const dlg=document.createElement('dialog');
+    dlg.id='friendDialog';
+    dlg.className='modal';
+    dlg.setAttribute('aria-labelledby','friendTitle');
+    const many=me.leaders.length>1;
+    dlg.innerHTML='<div class="modal-top"><h2 id="friendTitle">'+(returning?'把我的风格发给好友':'邀请好友对比')+'</h2><button type="button" class="close" aria-label="关闭邀请窗口" autofocus>×</button></div>'+
+      '<label class="friend-select">附上'+(me.mode==='pm'?'产品方向':'岗位方向')+'（可选）<select id="friendChoice"><option value="">只分享工作风格</option></select></label>'+
+      '<div class="friend-preview"><b>邀请预览</b><p></p></div>'+
+      '<p class="friend-privacy">链接只含测评版本、工作风格和你选中的方向。不会附上答卷、分数或个人标识。链接可以转发，发出后无法撤回。</p>'+
+      '<label class="friend-consent"><input id="friendAllow" type="checkbox"><span>我同意持有链接的人查看以上信息，并用于好友对比。</span></label>'+
+      '<div class="friend-actions"><button class="primary" type="button" id="friendCopy" disabled>复制邀请</button><button class="secondary" type="button" id="friendShare" disabled>系统分享</button></div>'+
+      '<p role="status" class="friend-status"></p><textarea hidden readonly rows="4" aria-label="邀请内容"></textarea>';
+    const find=selector=>dlg.querySelector(selector);
+    const select=find('select'),consent=find('input'),preview=find('.friend-preview p');
+    const copy=find('#friendCopy'),share=find('#friendShare'),status=find('[role=status]'),manual=find('textarea');
+    if(me.code.includes('X')){
+      const note=document.createElement('small');
+      note.textContent='链接中的四组偏好为'+axes.map((row,i)=>row[0]+'「'+term(row,me.code[i])+'」').join('、')+'。';
+      preview.after(note);
+    }
+    for(const id of me.leaders)select.add(new Option(directions[me.mode][id]+(many?'（并列）':''),id));
+    if(!me.leaders.length)find('label').hidden=true;
+    share.hidden=typeof navigator.share!=='function';
+    let bundle,busy=false,created=false;
+    function sync(){
+      copy.disabled=share.disabled=!consent.checked||busy;
+      select.disabled=consent.disabled=busy;
+      if(!consent.checked){manual.hidden=true;manual.value='';status.textContent=''}
+    }
+    function update(){
+      const id=me.leaders.includes(select.value)?select.value:'';
+      const token='1.'+me.mode+'.'+me.code+(id?'.'+id:'');
+      const text='我的'+EDITIONS[me.mode]+'测评结果是「'+label(me.code)+'」'+
+        (id?'，'+(many?'并列方向里我想试试':'推荐方向是')+'「'+directions[me.mode][id]+'」':'')+
+        '。如果我们一起做产品，会怎么分工？';
+      bundle={title:'产品经理人格测评 · 好友对比',text,url:HOME+'#compare='+token};
+      preview.textContent=text;
+      created=false;
+      consent.checked=false;
+      sync();
+    }
+    function success(action){
+      if(!created){event('invite_created');created=true}
+      event(action);
+    }
+    async function send(native){
+      if(busy||!consent.checked)return;
+      busy=true;sync();
+      manual.hidden=true;manual.value='';status.textContent='';
+      const message=bundle.text+'\n'+bundle.url;
+      try{
+        if(native)await navigator.share({...bundle});
+        else await navigator.clipboard.writeText(message);
+        success(native?'share_native':'share_copy');
+        status.textContent=native?'已调用系统分享。':'邀请已复制，粘贴到聊天里发给好友吧。';
+      }catch(err){
+        if(err?.name==='AbortError'){status.textContent='已取消分享。';return}
+        if(native){status.textContent='系统分享不可用，请改用复制邀请。';return}
+        status.textContent='请手动复制下方的邀请内容。';
+        manual.hidden=false;
+        manual.value=message;
+        manual.focus();manual.select();
+      }finally{busy=false;sync()}
+    }
+    update();
+    select.onchange=update;
+    consent.onchange=sync;
+    copy.onclick=()=>send(false);
+    share.onclick=()=>send(true);
+    manual.oncopy=()=>{if(consent.checked&&!manual.hidden&&manual.value.slice(manual.selectionStart,manual.selectionEnd).includes(bundle.url))success('share_copy')};
+    find('.close').onclick=()=>dlg.close();
+    const dismiss=()=>dlg.close();
+    dlg.onclose=()=>{
+      window.removeEventListener('hashchange',dismiss);
+      window.removeEventListener('pagehide',dismiss);
+      dlg.remove();
+    };
+    window.addEventListener('hashchange',dismiss);
+    window.addEventListener('pagehide',dismiss);
+    document.body.append(dlg);
+    dlg.showModal();
+  }
+
+  const term=(row,x)=>x==='X'?'两端持平':row[x===row[1]?2:4];
+  function partnerCard(name,who,direction){
+    const title=label(who.code);
+    const art=who.code.includes('X')?'<span class="friend-icon">'+icon+'</span>':'<span class="friend-portrait" style="'+themed(who.code)+'">'+portrait(who.code)+'</span>';
+    return '<div class="friend-profile">'+art+'<div><small>'+name+' · '+EDITIONS[who.mode]+'</small><strong>'+title+'</strong>'+(direction?'<span>'+direction+'</span>':'')+'</div></div>';
+  }
+  function comparison(me,other){
+    const a=me.code,b=other.code;
+    const diff=axes.findIndex((_,i)=>a[i]!=='X'&&b[i]!=='X'&&a[i]!==b[i]);
+    const same=axes.findIndex((_,i)=>a[i]!=='X'&&a[i]===b[i]);
+    const open=[0,1,2,3].filter(i=>a[i]==='X'||b[i]==='X').length;
+    const row=axes[diff>=0?diff:same];
+    const claim=diff>=0?row[7]:same>=0?'从相近的'+row[0]+'习惯开始合作':'先试一次轮换分工';
+    let job,risk,action;
+    if(diff>=0){
+      job='你可以先'+tasks[a[diff]]+'，好友可以先'+tasks[b[diff]]+'。';
+      risk=row[5];action=row[6];
+    }else if(same>=0){
+      job='你们都偏向'+term(row,a[same])+'。可以由你先'+tasks[a[same]]+'，好友负责找一个反例，再交换角色。';
+      risk=blindSpots[a[same]];action=row[8];
+    }else{
+      job='可以由你先描述一个用户问题，好友画出解决方案。第二轮交换角色。';
+      risk='不同场景下分工可能变化，双方都等对方拍板时容易停滞。';
+      action='各说一件最想做的事，约定今天谁来做决定，明天再交换。';
+    }
+    const mine=me.leaders.length===1?directions[me.mode][me.leaders[0]]:'';
+    const theirs=other.direction?directions[other.mode][other.direction]:'';
+    return '<section class="friend-analysis" tabindex="-1" aria-labelledby="friendResultHeading">'+
+      '<h2 id="friendResultHeading">'+claim+'</h2>'+
+      '<div class="friend-profiles">'+partnerCard('你',me,mine)+partnerCard('好友',other,theirs)+'</div>'+
+      '<table aria-label="双方的四组协作偏好"><thead><tr><th scope="col">协作偏好</th><th scope="col">你</th><th scope="col">好友</th></tr></thead><tbody>'+
+      axes.map((axis,i)=>'<tr><th scope="row">'+axis[0]+'</th><td>'+term(axis,a[i])+'</td><td>'+term(axis,b[i])+'</td></tr>').join('')+
+      '</tbody></table>'+
+      '<div class="friend-tip"><b>试试这样分工</b><p>'+job+'</p><b>可能的分歧</b><p>'+risk+'</p><b>下一次碰面</b><p>'+action+'</p></div>'+
+      '<p class="friend-limit">'+(me.mode!==other.mode?'两个版本的题目不同，只对照共同的工作偏好。':'')+(open?'持平的维度不用于判断相同或不同。':'')+'建议来自本次自评，不能据此判定谁更有能力。对比结果只在本机显示。</p>'+
+      '<div class="friend-actions"><button type="button" class="primary friend-reply" aria-haspopup="dialog">把我的风格发给好友</button><button type="button" class="text-btn friend-clear">结束对比</button></div></section>';
+  }
+  window.mountFriends=(container,result,record,mode)=>{
+    if(!container||!own(EDITIONS,mode))return;
+    const code=mode==='ai'?result.persona?.code:result.code;
+    if(typeof code!=='string'||code.length!==4||!parse('1.'+mode+'.'+code))return;
+    const me={mode,code,leaders:result.leaders.map(item=>item.id).filter(id=>own(directions[mode],id))};
+    const button=sel=>container.querySelector(sel);
+    function finish(){
+      discard();render();button('.friend-invite').focus({preventScroll:true});
+    }
+    function render(){
+      const other=incoming;
+      container.hidden=false;
+      container.innerHTML='<div class="friend-rail"><div class="friend-icon">'+icon+'</div><div class="friend-summary"><strong>'+
+        (other?'好友邀请你对比协作风格':'和好友做产品，怎么分工？')+'</strong><span>'+
+        (other?'仅在本机对比，不会自动把结果发给好友。':'看看你们会在哪里互补，哪里需要多聊一句。')+'</span></div>'+
+        '<div class="friend-controls">'+(other?
+          '<button type="button" class="friend-accept">同意并对比</button><button type="button" class="text-btn friend-clear">忽略</button>':
+          '<button type="button" class="friend-invite" aria-haspopup="dialog">邀请好友</button>')+'</div></div>';
+      if(other){
+        button('.friend-clear').onclick=finish;
+        button('.friend-accept').onclick=()=>{
+          container.innerHTML=comparison(me,other);
+          button('.friend-clear').onclick=finish;
+          button('.friend-reply').onclick=()=>compose(me,true);
+          event('compare');
+          button('.friend-analysis').focus({preventScroll:true});
+          button('.friend-analysis').scrollIntoView({block:'start',behavior:'instant'});
+        };
+      }else button('.friend-invite').onclick=()=>compose(me,false);
+    }
+    container.refreshFriendInvite=render;
+    render();
+  };
+})();
+
+// Optional, per-report self-check. Only the role and the three choices per role are saved locally.
+(() => {
+  'use strict';
+  // Capability, question, evidence the candidate can show, first task if missing.
+  const tasks = {
+    app: [
+      ['需求判断','你能用用户的实际操作说明，哪一步值得交给 AI 吗？','访谈摘录、原流程和最费工的一步','请一位用户演示最近一次任务，记下耗时和返工的原因。'],
+      ['原型设计','你做过允许用户纠正 AI 错误的原型吗？','正常流程、错误示例和纠正入口','用一条缺少关键信息的样例，演示 AI 怎样追问、用户怎样修改。'],
+      ['效果验证','你验证过改版后用户能否独立完成任务吗？','两版试用记录、完成人数和耗时对比','请 3 人独立试用两个版本，记录哪些步骤仍需提示。']
+    ],
+    model: [
+      ['能力边界','你能举例说明模型应在什么情况下拒答或追问吗？','测试问题、可用依据和预期回答','从一份公开手册中各整理 5 个能找到依据和缺少依据的问题。'],
+      ['方案对比','你用同一批输入比较过两个模型或两版提示词吗？','模型设置、原始输出和逐条判定记录','固定模型和 10 条输入，只改一处提示词，逐条对照回答的变化。'],
+      ['上线取舍','你根据效果、耗时和调用成本做过版本选择吗？','指标对照表、上线条件和回退方案','对照两版结果，列出正确条数、平均延迟和单次成本，写下回退条件。']
+    ],
+    eval: [
+      ['样本设计','你建过覆盖常见和边界情况的评测集吗？','样本编号、分类理由和独立复测集','编写 12 组难度不同的对话，先留出 3 组供最后复测。'],
+      ['判定标准','你验证过其他人能否按照你的标准给出一致判断吗？','带正反例的评分规则和分歧处理记录','请两个人独立判断 5 条输出，把有分歧的例子写进评分规则。'],
+      ['错误分析','你确认过一次修正能否改善新样本的表现吗？','错误分组、修正方法和留出样本的复测结果','选一种高频错误做改动，在没用过的样本上对比新旧版本并记录副作用。']
+    ],
+    solution: [
+      ['流程梳理','你能说明客户的任务如何在不同角色间流转吗？','现状流程图、交接条件和等待节点','找一个需要审批的任务，标明谁提交、谁决策、谁接手异常。'],
+      ['人机分工','你设计过权限不足或判断出错时的处理流程吗？','权限清单、异常分支和人工接管演示','选一个 AI 无权执行的操作，画出拦截、申请授权和人工复核的路径。'],
+      ['试点验收','你和客户或试用方约定过怎样判断试点有效吗？','试点范围、基线数据、成本估算和验收标准','选一项重复工作，测量现有耗时，和试用方约定节省目标及停止条件。']
+    ],
+    growth: [
+      ['转化分析','你能定位用户从试用到付费或激活时的流失环节吗？','分步人数、统计周期和去重口径','拆解一次首次使用过程，写清每一步统计谁、在多长时间内完成。'],
+      ['实验设计','你设计过能检验流失原因的对照实验吗？','待验证的假设、分组方案和成功标准','选一个疑似流失原因，设计只改一处的对照方案，写下什么结果会推翻假设。'],
+      ['商业判断','你评估过转化提升对留存或成本的影响吗？','转化与后续使用对照、投入成本和决策记录','把首次转化和七天内复用放在一起看，算出多获得一名有效用户的成本。']
+    ],
+    ops: [
+      ['用户分层','你从真实反馈中选出过最值得先帮的一类新手吗？','匿名反馈分类、目标人群和高频困难','把 10 条公开反馈按卡住的步骤归类，选一类用户优先服务。'],
+      ['活动执行','你组织过一次让新用户独立做出成果的活动吗？','活动手册、任务示例和参与记录','写一张入门任务卡，请 3 位新手照着完成任务，记录需要帮助的步骤。'],
+      ['复盘改进','你根据活动数据或用户反馈调整过引导方案吗？','分步参与人数、退出原因和新版引导','核对开始和完成人数，回访一位中途退出者，重写最难理解的一步。']
+    ]
+  };
+  const interview = {
+    app: '你怎么证明用户节省了时间？核对 AI 输出的工夫算进去了吗？',
+    model: '如果新模型答得更准，但响应时间翻倍，你会在哪些场景保留旧模型？',
+    eval: '如果平均分提高了，哪一类错答仍会让你建议暂缓发布？',
+    solution: '自动分派节省了工时，但增加了人工复核，客户怎样判断试点是否值得继续？',
+    growth: '试用转付费提高了，七天后回来的用户却少了，你会先查什么？',
+    ops: '参与活动的人很多，能独立完成任务的人却很少，你怎样定位原因？'
+  };
+  const prefix = 'workplace_personality.evidence.v1.';
+  const session = new Map();
+  const valid = id => typeof id === 'string' && /^[a-z0-9-]{6,60}$/.test(id);
+
+  window.clearRoleEvidence = function(id) {
+    if (id != null && id !== '' && !valid(id)) return;
+    if (id) session.delete(prefix + id);
+    else session.clear();
+    try {
+      if (id) localStorage.removeItem(prefix + id);
+      else for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(prefix)) localStorage.removeItem(k);
+      }
+    } catch { /* Storage unavailable. */ }
+  };
+
+  function make(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = 'ev-' + cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function button(cls, text) {
+    const node = make('button', cls, text);
+    node.type = 'button';
+    return node;
+  }
+  window.mountRoleEvidence = function(root, result, record, archived) {
+    if (!root) return;
+    const roles = result.ranked.filter(r => Object.prototype.hasOwnProperty.call(tasks, r.id));
+    const known = id => roles.some(r => id === r.id);
+    const key = valid(record?.id) ? prefix + record.id : null;
+    let local = Boolean(key && !session.has(key));
+    let raw = session.get(key);
+    if (local) {
+      try { raw = localStorage.getItem(key); } catch { local = false; }
+    }
+    let saved;
+    try { saved = JSON.parse(raw); } catch { /* Ignore damaged entries. */ }
+    const checks = {};
+    for (const {id} of roles) {
+      const value = saved?.checks?.[id];
+      checks[id] = typeof value === 'string' && /^[0123]{3}$/.test(value) ? value : '000';
+    }
+    let current = known(saved?.role) ? saved.role : known(record?.planSelection?.role)
+      ? record.planSelection.role : result.leaders.length === 1 ? result.leaders[0].id : '';
+
+    const box = make('section');
+    box.className = 'panel ev-panel';
+    box.setAttribute('aria-labelledby', 'ev-title');
+    const head = make('div','head');
+    const title = make('h2','','岗位准备度自查');
+    title.id = 'ev-title';
+    head.append(title, make('span','optional','选做'));
+    const intro = make('p','intro','如果今天去面试，你能拿出哪些作品？选一个岗位，按自己实际做过的项目核对。');
+    const options = make('div','roles');
+    options.setAttribute('role','group');
+    options.setAttribute('aria-label','切换自查岗位');
+    const detail = make('div','content');
+    const live = make('div','status');
+    live.setAttribute('role','status');
+    const help = make('details');
+    help.append(make('summary','','准备度如何判断？'),
+      make('p','','每岗核对 3 项核心任务，按你自评有材料可展示的项数统计。做过但缺少材料、还没做过的项目分别提示，未作答的项目保留为待验证。'),
+      make('p','','自查只反映你手头材料的覆盖情况，不影响原报告的岗位匹配度和通用求职准备度。无需上传作品，系统不会核验材料或预测录用结果。'));
+    const note = make('span','note');
+    box.append(head, intro, options, detail, live, note, help);
+    root.replaceChildren(box);
+
+    function save() {
+      if (!key) return;
+      const json = JSON.stringify({role:current, checks});
+      try {
+        localStorage.setItem(key,json);
+        session.delete(key);
+        local = true;
+      } catch {
+        session.set(key, json);
+        local = false;
+      }
+    }
+    const selectors = roles.map(role => {
+      const el = button('role');
+      const status = make('small');
+      el.append(make('b','',role.short), status);
+      el.addEventListener('click', () => {
+        if (role.id === current) return;
+        current = role.id;
+        save();
+        draw();
+      });
+      options.append(el);
+      return {el,role,status};
+    });
+
+    function refresh() {
+      note.textContent = local ? '自查只保存在本机，随' + (archived ? '这份历史报告' : '本报告') + '删除。' : '本机存储不可用，自查仅在当前页面有效。';
+      for (const {el,role,status} of selectors) {
+        const values = checks[role.id];
+        const ready = values.split('1').length - 1;
+        const open = values.split('0').length - 1;
+        el.setAttribute('aria-pressed', String(role.id === current));
+        status.textContent = open ? (open === 3 ? '待验证' : open + ' 项待验证') : '已备 ' + ready + ' / 3';
+      }
+      if (!current) return;
+      const values = checks[current];
+      const ready = values.split('1').length - 1;
+      const open = values.split('0').length - 1;
+      // Prioritize completed work that can be turned into a portfolio item today.
+      const priority = ['2','3','0'].find(code => values.includes(code));
+      const item = priority && tasks[current][values.indexOf(priority)];
+      let tag, advice;
+      if (open === 3) {
+        tag = '模拟面试';
+        advice = interview[current];
+      } else if (priority === '2') {
+        tag = '先整理作品';
+        advice = '把「' + item[0] + '」整理成一页，附上' + item[2] + '，标明你负责的部分。';
+      } else if (priority === '3') {
+        tag = '先练' + item[0];
+        advice = item[3];
+      } else if (priority === '0') {
+        tag = '待验证';
+        advice = '先核对「' + item[0] + '」，看看能否展示' + item[2] + '。';
+      } else {
+        tag = '材料已备齐';
+        advice = '面试时可以结合项目聊聊，' + interview[current];
+      }
+      const label = open === 3 ? '3 项待验证' : '已备 ' + ready + ' / 3 项' + (open ? ' · ' + open + ' 项待验证' : '');
+      detail.querySelector('.ev-count').textContent = label;
+      detail.querySelector('.ev-reset').hidden = open === 3;
+      detail.querySelector('.ev-tip').replaceChildren(make('strong','',tag), document.createTextNode(advice));
+      live.textContent = roles.find(r=>r.id === current).short + '，' + label + '。' + tag + '。' + advice;
+    }
+
+    function draw() {
+      detail.replaceChildren();
+      if (!current) {
+        detail.append(make('p','choose','多个方向得分相同。选一个感兴趣的岗位，查看它的 3 项核心任务。'));
+        refresh();
+        return;
+      }
+      const role = roles.find(r => r.id === current);
+      const bar = make('div','bar');
+      bar.append(make('h3','',role.name),make('span','count'));
+      detail.append(bar);
+      tasks[current].forEach(([tag,question,example],i) => {
+        const row = make('div','row');
+        const copy = make('div','copy');
+        const q = make('div','question',question);
+        q.id = 'ev-q-' + i;
+        const ex = make('div','example');
+        ex.id = 'ev-ex-' + i;
+        ex.append(make('b','',tag),document.createTextNode(example));
+        copy.append(q,ex);
+        const group = make('div','choices');
+        group.setAttribute('role','radiogroup');
+        group.setAttribute('aria-labelledby',q.id);
+        group.setAttribute('aria-describedby',ex.id);
+        ['有材料','待整理','没做过'].forEach((name,index) => {
+          const label = make('label');
+          const radio = make('input');
+          radio.type = 'radio';
+          radio.name = 'evidence-' + current + '-' + i;
+          radio.value = String(index+1);
+          radio.checked = checks[current][i] === radio.value;
+          radio.addEventListener('change', () => {
+            const values = checks[current].split('');
+            values[i] = radio.value;
+            checks[current] = values.join('');
+            save();
+            refresh();
+          });
+          label.append(radio, make('span','',name));
+          group.append(label);
+        });
+        row.append(copy,group);
+        detail.append(row);
+      });
+      const foot = make('div','foot');
+      const next = button('plan','查看' + role.short + '四周计划 ↓');
+      next.addEventListener('click', () => {
+        const chooser = document.querySelector('#plan .pl-filters select');
+        if (!chooser || !Array.from(chooser.options).some(opt=>opt.value===current)) return;
+        if (chooser.value !== current) {
+          chooser.value = current;
+          chooser.dispatchEvent(new Event('change', {bubbles:true}));
+        }
+        document.getElementById('goPlan')?.click();
+      });
+      const reset = button('reset','重置本岗位');
+      reset.addEventListener('click', () => {
+        checks[current] = '000';
+        save();
+        for (const input of detail.querySelectorAll('input')) input.checked = false;
+        refresh();
+        detail.querySelector('input').focus({preventScroll:true});
+      });
+      foot.append(next,reset);
+      detail.append(make('div','tip'),foot);
+      refresh();
+    }
+    draw();
+  };
+})();
+
 const localReports=(()=>{
  const key='workplace_personality.reports.v1';
  const max=10;
@@ -3168,6 +4010,7 @@ const localReports=(()=>{
      const item=existing||{id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),at:Date.now(),answers:clean(answers)};
      if(preferences==='0000')delete item.preferences;
      else item.preferences=preferences;
+     if(!existing&&data.history.length>=10){clearSkillMap('ai',data.history[9].id);clearRoleEvidence(data.history[9].id);}
      data.history=[item,...data.history.filter(x=>x!==existing)].slice(0,max);
      data.active=item.id;data.draft=null;write();
      return item;
@@ -3209,7 +4052,7 @@ $('pmArt').innerHTML=edArt('ENFP');
 function updatePMEntry(){
  let done=false,started=false;
  try{
-   const data=JSON.parse(localStorage.getItem('pm_all.reports.v1'));
+   const data=JSON.parse(localStorage.getItem('pm_all.reports.v2')||localStorage.getItem('pm_all.reports.v1'));
    done=!!data?.active&&Array.isArray(data?.history)&&data.history.some(r=>r.id===data.active);
    started=!!data?.draft&&Object.values(data.draft).some(v=>typeof v==='string'&&/^[0-3]$/.test(v));
  }catch{}
@@ -3371,18 +4214,22 @@ function renderResults(r,record,archived=false){
  const html='<div class="summary" style="'+themed(p.code)+'">'+styleHero(p.code)+
  '<div class="role-card"><div class="job-title"><span>'+(r.ambiguous?'六类岗位得分相同':tied?'并列推荐方向':'推荐岗位')+'</span><h2 id="roleHeadline">'+headline+'</h2></div>'+
  '<div class="score-pair"><div><span>岗位匹配度</span><strong id="matchValue">'+best.score+'<small> 分</small></strong></div>'+
- '<div><span>求职准备度</span><strong id="readyValue">'+bg.score+'<small> 分</small></strong></div></div></div>'+
+ '<div><span>通用准备度</span><strong id="readyValue">'+bg.score+'<small> 分</small></strong></div></div></div>'+
  '<div class="buttons"><button class="primary" id="goPlan" type="button">查看四周计划 <span aria-hidden="true">↓</span></button><button id="openPoster" type="button" class="secondary">保存人格海报</button></div></div>'+
- aiReasons(r,record.answers)+
+ '<div id="friendTools" hidden></div>'+aiReasons(r,record.answers)+'<div id="roleEvidence"></div>'+
  '<section class="panel"><p class="persona-lead">'+(w?p.description:styleIntro(p.code))+'</p>'+styleStory+'<details><summary>查看工作风格解析</summary>'+(w?'<p>'+p.profile+'</p>':'')+axes+'<p class="small">补答只用于区分持平的偏好。选择“两种都常用”或跳过时保留持平结果。岗位匹配度和求职准备度不受影响。</p></details></section>'+
  '<div class="split"><section class="panel"><p class="eyebrow">'+(tied?'探索建议':'推荐方向 · '+best.score+' 分')+'</p><h2>'+title+'</h2><p>'+desc+'</p>'+actions+
  '<div class="tags">'+[...new Set(focus.flatMap(x=>x.keywords.slice(0,3)))].slice(0,6).map(k=>'<span>'+k+'</span>').join('')+'</div></section>'+
  '<section class="panel"><h2>六类岗位匹配分</h2><div class="ranking">'+r.ranked.map(role=>'<div class="'+(role.score===best.score?'lead':'')+'"><span>'+role.name+'</span><i><i style="width:'+role.score+'%"></i></i><b>'+role.score+'</b></div>').join('')+'</div></section></div>'+
  '<div class="split"><section class="panel"><h2>五维能力自评</h2><div id="radarChart"></div></section>'+
- '<section class="panel"><p class="eyebrow">求职准备度 · '+bg.score+' 分</p><h2>'+bg.subtitle+'</h2><p>'+bg.advice+'</p><p class="trial"><b>建议先做</b>'+bg.step+'</p><p class="small">背景与实践 '+bg.baseScore+' 分 × 75% ＋ 材料准备 '+bg.preparationScore+' 分 × 25%</p></section></div>'+
+ '<section class="panel"><p class="eyebrow">通用求职准备度 · '+bg.score+' 分</p><h2>'+bg.subtitle+'</h2><p>'+bg.advice+'</p><p class="trial"><b>建议先做</b>'+bg.step+'</p><p class="small">背景与实践 '+bg.baseScore+' 分 × 75% ＋ 材料准备 '+bg.preparationScore+' 分 × 25%</p></section></div>'+
  '<section class="panel"><h2>看看你自己的选择</h2><p class="my-choice">'+escapeHtml(r.selfChoice)+'</p><p>'+compareChoice(r)+'</p><details><summary>分数是怎么算的？</summary><p>前 16 题按 1 至 5 档转换为 0 至 100 分，加权得到五维自评。第 17 至 24 题衡量工作取舍。每个岗位对这两部分采用不同权重，结果取整，同分并列。</p><p>第 25 至 32 题只计算求职准备度。学历、学校、专业各占 5%，工作或实习经验占 10%，相关性占 20%，公司或项目平台占 5%，作品与求职材料各占 25%。同档全职和实习经历等权，只计一次。最后一题用于对照和推荐项目场景，不影响分数。</p><p>分数仅反映自评和现有材料的完整度，未经过招聘结果校准，不代表录用概率。</p></details></section>';
  $('report').innerHTML=html;results.hidden=false;
  renderRadar(r.dims);renderPlan(r);
+ mountRoleEvidence($('roleEvidence'),r,record,archived);
+ mountFriends($('friendTools'),r,record,'ai');
+ mountSkillMap(r,record,'ai');
+ observeQuizReport(record);
  $('openPoster').onclick=()=>openPoster(r);$('posterAgain').onclick=()=>openPoster(r);
  $('goPlan').onclick=()=>{ $('plan').setAttribute('tabindex','-1');$('plan').focus({preventScroll:true});moveTo($('plan')) };
  results.focus({preventScroll:true});results.scrollIntoView({behavior:'instant',block:'start'});
@@ -3411,7 +4258,9 @@ form.addEventListener('submit',event=>{
  }
  alertBox.textContent='';
  askStyleTies(result.persona.code,preferences=>{
+   const fresh=!localReports.list.some(i=>questions.every(q=>q.type==='text'?(i.answers[q.id]||'').trim()===(answers[q.id]||'').trim():i.answers[q.id]===answers[q.id]));
    const record=localReports.complete(answers,preferences);
+   if(fresh)quizEvent('complete');
    const resolved=styleResult(result,preferences);
    updateSaveStatus();
    history.replaceState(null,'','#results');
@@ -3428,6 +4277,7 @@ function updateSaveStatus(){
  if(save.textContent!==message)save.textContent=message;
 }
 function hideReport(){
+ stopQuizReport();
  results.hidden=true;displayedId=null;
  $('report').replaceChildren();$('plan').replaceChildren();
  $('posterAgain').onclick=null;
@@ -3493,7 +4343,7 @@ $('exitHistory').onclick=$('resumeDraft').onclick=exitHistory;
 function removeReport(id){
  if(!confirm((id?'删除这份本机报告及答卷？':'清空本机 AI 产品版历史报告及答卷？')+'后台统计和行动计划进度会保留。本机仍会保留最近一次上报的答案用于去重。'))return;
  const active=localReports.active?.id;
- localReports.remove(id);
+ localReports.remove(id);clearSkillMap('ai',id);clearRoleEvidence(id);
  if((displayedId&&!localReports.get(displayedId))||
    (!$('assessment').hidden&&active&&!localReports.active))navigate('#top');
  else if(!$('landing').hidden)updateLaunch();
@@ -3535,7 +4385,7 @@ function displayPage(){
  $('assessment').hidden=!showQuiz;
  hideReport();
  if(home){
-   updateLaunch();
+   quizHome();updateLaunch();
    if(questionList.children.length){form.reset();alertBox.textContent=''}
    if(!wasHome||archived){
      window.scrollTo({top:0,behavior:'instant'});$('start').focus({preventScroll:true});
@@ -3547,6 +4397,7 @@ function displayPage(){
    renderResults(styleResult(calculate(record.answers),record.preferences),record,archived);
    if(hash==='#plan')$('plan').scrollIntoView({behavior:'instant',block:'start'});
  }else{
+   quizOpened();
    const answers=getAnswers();
    const next=questions.find(q=>!hasAnswer(answers[q.id]));
    if(localReports.draft){
@@ -3567,6 +4418,7 @@ document.addEventListener('click',event=>{
    event.preventDefault();navigate(link.hash);
  }
 });
+prepareFriendInvite('ai');
 window.addEventListener('hashchange',displayPage);
 displayPage();
 if(location.hash==='#ai-reports'){
