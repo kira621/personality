@@ -1,15 +1,31 @@
-# 202606AI-
+# 产品经理人格测评
 
-AI 训练营职场人格与 AI 产品方向测评工具。
+[共同首页](https://personality.kiraown.com/) 提供两套测评。图鉴、海报和首页共用 `portraits-v1.js` 中的 16 张立绘。发布时请同时部署 `index.html`、`pm.html` 和该资源文件。
 
-## 页面
+| 版本 | 题目 | 答卷统计 |
+| --- | --- | --- |
+| [全产品经理版](https://personality.kiraown.com/pm.html) | 28 道情境题，产品方向、工作侧重、协作风格独立计分 | [管理后台 · 职场 MBTI](https://admin.kiraown.com/#mbti)，需要登录 |
+| [AI 产品版](https://personality.kiraown.com/#assessment) | 原 33 道题，岗位匹配和求职准备度 | [原 AI 测评后台](https://personalitystats.kiraown.com/) |
+
+## 全产品经理版的统计和发布
+
+全产品经理版使用独立的本机存储前缀 `pm_all.`。完成测评时只提交本版随机生成的浏览器标识、版本、站点编号和选项序列。草稿恢复、查看历史、下载海报和切换计划均不会触发提交。
+
+全产品经理版的服务端位于独立站管理后台的 `analytics/server.mjs`。新接口为 `POST /api/pm-assessment/complete` 和需要登录的 `GET /api/pm-assessment/summary`。服务端根据题目版本重新计分，将提交记录写入私有数据目录的 `product-manager-v1.jsonl`。同一浏览器、相同选项只记一次。并列方向单列，日期按北京时间统计。访问事件和完成答卷互不计入。
+
+更新题库或计分时保留旧版计分与数据解析，先发布新版本后端再发布前端。AI 旧服务使用同一份汇总状态，仅更换 siteId 不能隔离数据。
+
+## AI 产品版
+
+
+### 页面
 
 - 测评入口：`https://personality.kiraown.com/`
 - 统计后台：`https://personalitystats.kiraown.com/`
 
 `CNAME` 只保留 `personality.kiraown.com`，测评页继续走 GitHub Pages。`personalitystats.kiraown.com` 解析到阿里云服务器公网 IP，并由 Nginx 转发到 Node 统计服务。
 
-## 统计方案
+### 统计方案
 
 当前采用阿里云服务器部署：
 
@@ -21,7 +37,7 @@ AI 训练营职场人格与 AI 产品方向测评工具。
 
 测评页只在用户完成全部题目并点击“生成结果”后上报一次，不统计打开页面数，也不统计点击开始数。同一浏览器同一组答案重复点击生成结果不会重复计数；修改答案后重新生成会视为一次新的完成记录。
 
-## 接口
+### 接口
 
 - `POST /api/complete`：保存一次完整测评结果。
 - `GET /api/summary`：读取统计后台汇总数据。
@@ -39,7 +55,7 @@ AI 训练营职场人格与 AI 产品方向测评工具。
 ALLOWED_ORIGINS=https://personality.kiraown.com,https://personalitystats.kiraown.com
 ```
 
-## 阿里云服务器部署
+### 阿里云服务器部署
 
 服务器建议目录：
 
@@ -91,7 +107,7 @@ https://personalitystats.kiraown.com/api/complete
 https://personalitystats.kiraown.com/api/summary
 ```
 
-## 测试
+### 测试
 
 1. 打开 `https://personality.kiraown.com/`，完成一次测评并生成结果。
 2. 打开 `https://personalitystats.kiraown.com/api/summary`，确认 `completions` 增加。
